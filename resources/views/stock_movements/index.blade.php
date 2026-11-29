@@ -38,6 +38,9 @@
                         <td>
                             <strong>{{ $mv->item->item_code ?? 'N/A' }}</strong><br>
                             <small>{{ $mv->item->item_name ?? '' }}</small>
+                            @if($mv->item->average_cost > 0)
+                                <br><small class="text-muted">Avg: {{ number_format($mv->item->average_cost, 2) }} BDT</small>
+                            @endif
                         </td>
                         <td>
                             @if($mv->movement_type === 'in')

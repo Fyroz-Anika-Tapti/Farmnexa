@@ -6,87 +6,200 @@
 
 @push('styles')
 <style>
-    .hero-card {
-        background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%);
+    /* 🌟 UNIQUE ORANGE THEME for Milk Processing */
+    .processing-hero {
+        background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 50%, #e8590c 100%);
         color: white;
-        padding: 22px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(253, 126, 20, 0.4);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.35);
+        position: relative;
+        overflow: hidden;
     }
-    .hero-card h2 { font-size: 30px; font-weight: 700; margin: 0; }
+    .processing-hero::before {
+        content: '🥛';
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.1;
+        right: -30px;
+        top: -50px;
+        transform: rotate(15deg);
+    }
+    .processing-hero h2 { font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -1px; }
+    .processing-hero .subtitle { font-size: 14px; opacity: 0.9; margin-top: 5px; }
 
-    .stat-card {
+    .mini-stat {
         background: white;
         border-radius: 12px;
-        padding: 18px;
-        text-align: center;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        border-left: 4px solid #007bff;
+        padding: 15px 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        border-left: 4px solid #ff6b35;
         transition: all 0.3s;
     }
-    .stat-card:hover { transform: translateY(-3px); }
-    .stat-card.green { border-left-color: #28a745; }
-    .stat-card.purple { border-left-color: #6f42c1; }
-    .stat-value { font-size: 26px; font-weight: 700; margin: 0; }
-    .stat-label { font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: 0.5px; }
+    .mini-stat:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .mini-stat .label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .mini-stat .value { font-size: 22px; font-weight: 800; color: #333; margin: 0; }
 
-    .product-chip {
+    /* Product chips — bigger, premium */
+    .product-section {
+        background: linear-gradient(135deg, #fff9f5 0%, #fff 100%);
+        padding: 25px;
+        border-radius: 16px;
+        border: 1px solid #ffe4d3;
+    }
+    .product-card {
         display: inline-block;
-        padding: 10px 20px;
-        margin: 5px;
-        border: 2px solid #e3e3e3;
-        border-radius: 25px;
+        padding: 18px 12px;
+        margin: 6px;
+        width: 110px;
+        border: 2px solid #ffe4d3;
+        border-radius: 14px;
         cursor: pointer;
-        transition: all 0.2s;
-        font-weight: 600;
-    }
-    .product-chip:hover { border-color: #fd7e14; background: #fff5ec; }
-    .product-chip.active { background: #fd7e14; color: white; border-color: #fd7e14; }
-
-    .input-group-custom {
+        transition: all 0.25s;
+        text-align: center;
         background: white;
-        border: 2px solid #e3e3e3;
-        border-radius: 10px;
-        padding: 15px;
-        margin-bottom: 15px;
-        transition: border-color 0.2s;
     }
-    .input-group-custom:focus-within { border-color: #fd7e14; }
-    .input-group-custom label { font-size: 12px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; display: block; }
-    .input-group-custom .form-control { border: none; padding: 0; font-size: 20px; font-weight: 700; background: transparent; }
-    .input-group-custom .form-control:focus { box-shadow: none; }
-    .input-group-custom .unit-label { font-size: 14px; color: #999; font-weight: 600; align-self: flex-end; padding-bottom: 5px; }
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(255, 107, 53, 0.2);
+        border-color: #ffb088;
+    }
+    .product-card.active {
+        background: linear-gradient(135deg, #ff9a56, #ff6b35);
+        color: white;
+        border-color: #ff6b35;
+        box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+    }
+    .product-card .icon { font-size: 32px; display: block; margin-bottom: 6px; }
+    .product-card .name { font-size: 12px; font-weight: 700; }
 
-    .profit-display {
-        background: linear-gradient(135deg, #d4edda, #c3e6cb);
-        padding: 20px;
+    /* Input cards */
+    .input-card {
+        background: white;
+        border: 2px solid #f0f0f0;
+        border-radius: 14px;
+        padding: 18px;
+        transition: all 0.2s;
+    }
+    .input-card:focus-within {
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+    }
+    .input-card .label {
+        font-size: 11px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: block;
+    }
+    .input-card input,
+    .input-card select {
+        border: none;
+        font-size: 22px;
+        font-weight: 800;
+        color: #333;
+        padding: 0;
+        background: transparent;
+        width: 100%;
+    }
+    .input-card input:focus,
+    .input-card select:focus { outline: none; box-shadow: none; }
+    .input-card .unit { font-size: 13px; color: #999; font-weight: 600; }
+
+    /* Yield slider */
+    .yield-display {
+        background: linear-gradient(135deg, #fff4e6, #ffe8d6);
         border-radius: 12px;
-        border-left: 5px solid #28a745;
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
     }
-    .profit-display .label { font-size: 13px; color: #155724; text-transform: uppercase; font-weight: 600; }
-    .profit-display .value { font-size: 32px; font-weight: 800; color: #155724; }
-    .profit-display.loss { background: linear-gradient(135deg, #f8d7da, #f5c6cb); border-left-color: #dc3545; }
-    .profit-display.loss .label,
-    .profit-display.loss .value { color: #721c24; }
 
-    .save-btn {
-        background: linear-gradient(135deg, #fd7e14, #e8590c);
+    /* Cost breakdown */
+    .cost-card {
+        background: linear-gradient(135deg, #fffbf5, #fff);
+        border: 1px solid #ffd9b8;
+        border-radius: 14px;
+        padding: 20px;
+    }
+    .cost-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px dashed #ffe4d3;
+    }
+    .cost-row:last-child { border-bottom: none; }
+    .cost-row .icon { font-size: 22px; margin-right: 10px; }
+    .cost-row .name { font-size: 13px; color: #666; font-weight: 600; }
+    .cost-row input {
+        width: 100px;
+        text-align: right;
+        border: 1px solid #e3e3e3;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-weight: 700;
+    }
+
+    /* Profit display */
+    .profit-hero {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(40, 167, 69, 0.35);
+        text-align: center;
+    }
+    .profit-hero.loss {
+        background: linear-gradient(135deg, #dc3545, #c82333);
+        box-shadow: 0 10px 30px rgba(220, 53, 69, 0.35);
+    }
+    .profit-hero .label { font-size: 12px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+    .profit-hero .amount { font-size: 38px; font-weight: 800; margin: 8px 0; letter-spacing: -1px; }
+
+    .metric-box {
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        border-left: 4px solid #ff6b35;
+    }
+
+    /* Save button */
+    .save-btn-processing {
+        background: linear-gradient(135deg, #ff9a56, #ff6b35);
         color: white;
         border: none;
-        padding: 14px 40px;
-        border-radius: 10px;
+        padding: 16px 50px;
+        border-radius: 12px;
         font-size: 16px;
-        font-weight: 700;
-        box-shadow: 0 4px 15px rgba(253,126,20,0.4);
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
         transition: all 0.3s;
+        width: 100%;
     }
-    .save-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(253,126,20,0.5); color: white; }
+    .save-btn-processing:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(255, 107, 53, 0.5);
+        color: white;
+    }
 
-    .section-title { font-size: 13px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #f0f0f0; }
-
-    .batch-table { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    .batch-table thead { background: #343a40; color: white; }
-    .batch-table thead th { padding: 12px; font-size: 12px; text-transform: uppercase; border: none; }
+    .recent-batch-card {
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-left: 4px solid #ff6b35;
+        transition: all 0.2s;
+    }
+    .recent-batch-card:hover { background: #fffbf5; }
 </style>
 @endpush
 
@@ -107,29 +220,44 @@
     </div>
 @endif
 
-{{-- Hero Stats --}}
-<div class="row mb-4">
-    <div class="col-md-4">
-        <div class="hero-card">
-            <small>Today's Batches</small>
-            <h2>{{ $todayBatches }}</h2>
-            <small>Total Milk In: {{ number_format($todayMilkIn, 1) }} L</small>
+{{-- HERO — unique for Processing --}}
+<div class="processing-hero mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h2>🥛 Milk Processing</h2>
+            <div class="subtitle">Transform raw milk into premium products — Curd, Ghee, Paneer & more</div>
+        </div>
+        <div class="col-md-4 text-right">
+            <div style="font-size: 42px; font-weight: 800;">{{ $todayBatches }}</div>
+            <div style="font-size: 13px; opacity: 0.9;">Batches Today</div>
         </div>
     </div>
-    <div class="col-md-8">
-        <div class="row">
-            <div class="col-md-6">
-                <div class="stat-card green">
-                    <p class="stat-value text-success">{{ $weekBatches }}</p>
-                    <p class="stat-label">This Week's Batches</p>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="stat-card purple">
-                    <p class="stat-value" style="color:#6f42c1;">{{ number_format($weekMilkIn, 1) }} L</p>
-                    <p class="stat-label">Milk Processed (Week)</p>
-                </div>
-            </div>
+</div>
+
+{{-- Quick Stats --}}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="mini-stat">
+            <div class="label">This Week</div>
+            <div class="value">{{ $weekBatches }} batches</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="mini-stat">
+            <div class="label">Milk In (Week)</div>
+            <div class="value">{{ number_format($weekMilkIn, 1) }} L</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="mini-stat">
+            <div class="label">Milk In (Today)</div>
+            <div class="value">{{ number_format($todayMilkIn, 1) }} L</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="mini-stat" style="border-left-color: #28a745;">
+            <div class="label">Available Stock</div>
+            <div class="value text-success">{{ number_format($availableMilk, 1) }} L</div>
         </div>
     </div>
 </div>
@@ -138,16 +266,18 @@
     @csrf
 
     <div class="row">
-        {{-- Left: Form --}}
-        <div class="col-md-8">
-            <div class="card shadow-sm" style="border-radius: 12px;">
+        {{-- LEFT: Main form --}}
+        <div class="col-md-7">
+
+            {{-- Batch Setup --}}
+            <div class="card shadow-sm mb-3" style="border-radius: 16px; border: none;">
                 <div class="card-body">
-
-                    <div class="section-title">📦 Batch Setup</div>
-
+                    <h5 class="mb-3" style="font-weight: 800; color: #333;">
+                        <i class="fas fa-cog text-warning"></i> Batch Setup
+                    </h5>
                     <div class="row">
-                        <div class="col-md-6">
-                            <label class="small font-weight-bold">FARM *</label>
+                        <div class="col-md-6 mb-3">
+                            <label class="small font-weight-bold text-muted">FARM *</label>
                             <select name="farm_id" class="form-control" required>
                                 <option value="">-- Select Farm --</option>
                                 @foreach($farms as $farm)
@@ -155,8 +285,8 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-3">
-                            <label class="small font-weight-bold">SECTION</label>
+                        <div class="col-md-3 mb-3">
+                            <label class="small font-weight-bold text-muted">SECTION</label>
                             <select name="section_id" class="form-control">
                                 <option value="">-- None --</option>
                                 @foreach($sections as $section)
@@ -164,171 +294,274 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-3">
-                            <label class="small font-weight-bold">DATE *</label>
+                        <div class="col-md-3 mb-3">
+                            <label class="small font-weight-bold text-muted">DATE *</label>
                             <input type="date" name="processing_date" class="form-control" value="{{ old('processing_date', date('Y-m-d')) }}" required>
                         </div>
                     </div>
-
-                    <div class="mt-4">
-                        <div class="section-title">🥛 Product</div>
-                        <div>
-                            @foreach(['Curd (দই)' => '🍶', 'Ghee (ঘি)' => '🧈', 'Paneer (পনির)' => '🧀', 'Butter (মাখন)' => '🧈', 'Sweet (মিষ্টি)' => '🍬', 'Other' => '📦'] as $product => $icon)
-                                <div class="product-chip" data-product="{{ $product }}">
-                                    {{ $icon }} {{ $product }}
-                                </div>
-                            @endforeach
-                            <input type="hidden" name="product_name" id="product_input" value="{{ old('product_name') }}" required>
-                        </div>
-                    </div>
-
-                    <div class="mt-4">
-                        <div class="section-title">📊 Quantity & Cost</div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="input-group-custom">
-                                    <label>Input Milk</label>
-                                    <div class="d-flex justify-content-between align-items-end">
-                                        <input type="number" step="0.01" name="input_milk_liters" id="input_milk" class="form-control" value="{{ old('input_milk_liters') }}" placeholder="0.00" required>
-                                        <span class="unit-label ml-2">L</span>
-                                    </div>
-                                    <div class="mt-2">
-                                        <small class="badge badge-success" id="available_milk_badge">
-                                            🥛 Available: <strong>{{ number_format($availableMilk, 2) }} L</strong>
-                                            @ avg <strong>{{ number_format($avgMilkCost, 2) }} BDT/L</strong>
-                                        </small>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="input-group-custom">
-                                    <label>Output Quantity</label>
-                                    <div class="d-flex justify-content-between align-items-end">
-                                        <input type="number" step="0.01" name="output_quantity" id="output_qty" class="form-control" value="{{ old('output_quantity') }}" placeholder="0.00" required>
-                                        <select name="unit" id="unit_select" class="form-control ml-2" style="width: 80px; font-size: 14px;">
-                                            <option value="kg">kg</option>
-                                            <option value="liter">liter</option>
-                                            <option value="piece">piece</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="input-group-custom">
-                                    <label>Milk Cost (auto)</label>
-                                    <div class="d-flex justify-content-between align-items-end">
-                                        <input type="number" step="0.01" name="milk_cost" id="milk_cost" class="form-control" value="{{ old('milk_cost', 0) }}">
-                                        <span class="unit-label ml-2">BDT</span>
-                                    </div>
-                                    <small class="text-muted">@ {{ $avgMilkPrice }} BDT/L × Input</small>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="input-group-custom">
-                                    <label>Processing Cost</label>
-                                    <div class="d-flex justify-content-between align-items-end">
-                                        <input type="number" step="0.01" name="processing_cost" id="proc_cost" class="form-control" value="{{ old('processing_cost', 0) }}">
-                                        <span class="unit-label ml-2">BDT</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="input-group-custom">
-                                    <label>Selling Price/Unit</label>
-                                    <div class="d-flex justify-content-between align-items-end">
-                                        <input type="number" step="0.01" name="selling_price_per_unit" id="sell_price" class="form-control" value="{{ old('selling_price_per_unit', 0) }}">
-                                        <span class="unit-label ml-2">BDT</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-3">
-                        <label class="small font-weight-bold">NOTES</label>
-                        <textarea name="notes" class="form-control" rows="2" placeholder="Optional notes...">{{ old('notes') }}</textarea>
-                    </div>
-
-                </div>
-                <div class="card-footer text-right" style="background: white; border-top: 2px solid #f0f0f0;">
-                    <a href="{{ route('milk-processings.index') }}" class="btn btn-light mr-2">Cancel</a>
-                    <button type="submit" class="save-btn">
-                        <i class="fas fa-save"></i> Save Processing Batch
-                    </button>
                 </div>
             </div>
-        </div>
 
-        {{-- Right: Live Calculation --}}
-        <div class="col-md-4">
-            <div class="card shadow-sm" style="border-radius: 12px;">
+            {{-- Product Selection --}}
+            <div class="card shadow-sm mb-3" style="border-radius: 16px; border: none;">
                 <div class="card-body">
-                    <div class="section-title">💰 Live Calculation</div>
-
-                    <div class="profit-display mb-3">
-                        <div class="label">Estimated Revenue</div>
-                        <div class="value"><span id="revenue_display">0.00</span> <small>BDT</small></div>
-                    </div>
-
-                    <table class="table table-sm">
-                        <tr>
-                            <td>Milk Cost:</td>
-                            <td class="text-right"><strong id="mc_display">0.00</strong> BDT</td>
-                        </tr>
-                        <tr>
-                            <td>Processing Cost:</td>
-                            <td class="text-right"><strong id="pc_display">0.00</strong> BDT</td>
-                        </tr>
-                        <tr class="bg-light">
-                            <td><strong>Total Cost:</strong></td>
-                            <td class="text-right"><strong id="tc_display">0.00</strong> BDT</td>
-                        </tr>
-                    </table>
-
-                    <div class="profit-display" id="profit_box">
-                        <div class="label">Estimated Profit</div>
-                        <div class="value"><span id="profit_display">0.00</span> <small>BDT</small></div>
+                    <h5 class="mb-3" style="font-weight: 800; color: #333;">
+                        <i class="fas fa-star text-warning"></i> Select Product
+                    </h5>
+                    <div class="product-section">
+                        @foreach(['Curd (দই)' => '🍶', 'Ghee (ঘি)' => '🧈', 'Paneer (পনির)' => '🧀', 'Butter (মাখন)' => '🧈', 'Sweet (মিষ্টি)' => '🍬', 'Other' => '📦'] as $product => $icon)
+                            <div class="product-card" data-product="{{ $product }}">
+                                <span class="icon">{{ $icon }}</span>
+                                <span class="name">{{ $product }}</span>
+                            </div>
+                        @endforeach
+                        <input type="hidden" name="product_name" id="product_input" value="{{ old('product_name') }}" required>
                     </div>
                 </div>
+            </div>
+
+            {{-- Quantity & Yield --}}
+            <div class="card shadow-sm mb-3" style="border-radius: 16px; border: none;">
+                <div class="card-body">
+                    <h5 class="mb-3" style="font-weight: 800; color: #333;">
+                        <i class="fas fa-flask text-warning"></i> Quantity & Yield
+                    </h5>
+
+                    {{-- Input Milk --}}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="input-card">
+                                <label class="label">🥛 Input Milk</label>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <input type="number" step="0.01" name="input_milk_liters" id="input_milk" value="{{ old('input_milk_liters') }}" placeholder="0.00" max="{{ $availableMilk }}" required>
+                                    <span class="unit">L</span>
+                                </div>
+                                <div class="yield-display">
+                                    <small>Available</small>
+                                    <small><strong id="available_milk_badge">{{ number_format($availableMilk, 2) }} L</strong> @ <strong>{{ number_format($avgMilkCost, 2) }} BDT/L</strong></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="input-card">
+                                <label class="label">⚗️ Yield Rate</label>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <input type="number" step="0.01" name="yield_rate" id="yield_rate" value="{{ old('yield_rate', 20) }}" placeholder="20">
+                                    <span class="unit">%</span>
+                                </div>
+                                <div class="yield-display">
+                                    <small>Product auto-sets rate</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Output --}}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="input-card">
+                                <label class="label">📦 Output Quantity</label>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <input type="number" step="0.01" name="output_quantity" id="output_qty" value="{{ old('output_quantity') }}" placeholder="0.00" required>
+                                    <select name="unit" id="unit_select" class="unit" style="width: 80px; border: none; background: transparent;">
+                                        <option value="kg">kg</option>
+                                        <option value="liter">liter</option>
+                                        <option value="piece">piece</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="input-card">
+                                <label class="label">💰 Selling Price/Unit</label>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <input type="number" step="0.01" name="selling_price_per_unit" id="sell_price" value="{{ old('selling_price_per_unit', 0) }}" placeholder="0.00">
+                                    <span class="unit">BDT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Cost Breakdown --}}
+            <div class="card shadow-sm mb-3" style="border-radius: 16px; border: none;">
+                <div class="card-body">
+                    <h5 class="mb-3" style="font-weight: 800; color: #333;">
+                        <i class="fas fa-receipt text-warning"></i> Processing Cost Breakdown
+                    </h5>
+
+                    <div class="cost-card">
+                        <div class="cost-row">
+                            <div class="d-flex align-items-center">
+                                <span class="icon">👷</span>
+                                <span class="name">Labor Cost</span>
+                            </div>
+                            <input type="number" step="0.01" name="labor_cost" id="labor_cost" value="{{ old('labor_cost', 0) }}" placeholder="0.00">
+                        </div>
+                        <div class="cost-row">
+                            <div class="d-flex align-items-center">
+                                <span class="icon">🔥</span>
+                                <span class="name">Fuel / Gas</span>
+                            </div>
+                            <input type="number" step="0.01" name="fuel_cost" id="fuel_cost" value="{{ old('fuel_cost', 0) }}" placeholder="0.00">
+                        </div>
+                        <div class="cost-row">
+                            <div class="d-flex align-items-center">
+                                <span class="icon">📦</span>
+                                <span class="name">Packaging</span>
+                            </div>
+                            <input type="number" step="0.01" name="packaging_cost" id="packaging_cost" value="{{ old('packaging_cost', 0) }}" placeholder="0.00">
+                        </div>
+                        <div class="cost-row">
+                            <div class="d-flex align-items-center">
+                                <span class="icon">📝</span>
+                                <span class="name">Other</span>
+                            </div>
+                            <input type="number" step="0.01" name="other_cost" id="other_cost" value="{{ old('other_cost', 0) }}" placeholder="0.00">
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-3 pt-3" style="border-top: 2px solid #ff6b35;">
+                            <strong style="font-size: 15px;">Total Processing</strong>
+                            <strong style="font-size: 20px; color: #ff6b35;">
+                                <span id="total_processing_display">0.00</span> BDT
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label class="small font-weight-bold text-muted">NOTES</label>
+                        <textarea name="notes" class="form-control" rows="2" placeholder="Optional notes...">{{ old('notes') }}</textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {{-- RIGHT: Live Profit --}}
+        <div class="col-md-5">
+            <div style="position: sticky; top: 20px;">
+
+                {{-- Profit Hero --}}
+                <div class="profit-hero mb-3" id="profit_hero">
+                    <div class="label">Estimated Profit</div>
+                    <div class="amount"><span id="profit_display">0.00</span> <small style="font-size: 18px;">BDT</small></div>
+                    <div style="font-size: 12px; opacity: 0.9;">Revenue − Total Cost</div>
+                </div>
+              
+
+        {{-- Per Unit Cost Card --}}
+<div class="card shadow-sm mb-3" style="border-radius: 16px; border: none; background: linear-gradient(135deg, #fff9f5 0%, #fff 100%);">
+    <div class="card-body">
+        <h6 class="mb-3" style="font-weight: 800; color: #ff6b35;">
+            <i class="fas fa-calculator"></i> Per Unit Cost
+        </h6>
+        
+        <div class="metric-box" style="border-left-color: #ff6b35;">
+            <span>Cost / Unit</span>
+            <strong style="color: #ff6b35; font-size: 18px;">
+                <span id="cost_per_unit_display">0.00</span> BDT
+            </strong>
+        </div>
+        
+        <div class="metric-box" style="border-left-color: #28a745;">
+            <span>Selling / Unit</span>
+            <strong style="color: #28a745; font-size: 18px;">
+                <span id="sell_per_unit_display">0.00</span> BDT
+            </strong>
+        </div>
+        
+        <div class="metric-box" id="unit_profit_box" style="border-left-color: #28a745; background: #f0fdf4;">
+            <span>Profit / Unit</span>
+            <strong style="font-size: 18px;">
+                <span id="profit_per_unit_display">0.00</span> BDT
+            </strong>
+        </div>
+        
+        <div style="font-size: 12px; color: #999; text-align: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e3e3e3;">
+            <strong>Total:</strong> <span id="unit_output_label">0</span> <span id="unit_label">kg</span>
+        </div>
+    </div>
+</div>
+
+
+                {{-- Revenue --}}
+                <div class="card shadow-sm mb-3" style="border-radius: 16px; border: none;">
+                    <div class="card-body">
+                        <h6 class="mb-3" style="font-weight: 800; color: #28a745;">
+                            <i class="fas fa-arrow-up"></i> Revenue
+                        </h6>
+                        <div class="metric-box" style="border-left-color: #28a745;">
+                            <span>Output × Price</span>
+                            <strong style="color: #28a745; font-size: 18px;"><span id="revenue_display">0.00</span> BDT</strong>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Cost Breakdown --}}
+                <div class="card shadow-sm mb-3" style="border-radius: 16px; border: none;">
+                    <div class="card-body">
+                        <h6 class="mb-3" style="font-weight: 800; color: #dc3545;">
+                            <i class="fas fa-arrow-down"></i> Total Cost
+                        </h6>
+                        <div class="metric-box">
+                            <span>🥛 Milk Cost</span>
+                            <strong><span id="mc_display">0.00</span> BDT</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>⚙️ Processing</span>
+                            <strong><span id="pc_display">0.00</span> BDT</strong>
+                        </div>
+                        <div class="metric-box" style="border-left-color: #dc3545; background: #fff5f5;">
+                            <span><strong>Total</strong></span>
+                            <strong style="color: #dc3545; font-size: 18px;"><span id="tc_display">0.00</span> BDT</strong>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Save Button --}}
+                <button type="submit" class="save-btn-processing">
+                    <i class="fas fa-save"></i> Save Processing Batch
+                </button>
+                <a href="{{ route('milk-processings.index') }}" class="btn btn-light btn-block mt-2" style="border-radius: 12px; padding: 12px;">
+                    Cancel
+                </a>
+
             </div>
         </div>
     </div>
 </form>
 
-{{-- Previous Batches --}}
+{{-- Recent Batches --}}
 @if($previousBatches->count() > 0)
-<div class="mt-4">
-    <div class="section-title">📋 Recent Batches</div>
-    <div class="batch-table">
-        <table class="table mb-0">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Product</th>
-                    <th class="text-right">Input Milk</th>
-                    <th class="text-right">Output</th>
-                    <th class="text-right">Revenue</th>
-                    <th class="text-right">Profit</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($previousBatches as $batch)
-                <tr>
-                    <td>{{ $batch->processing_date->format('d M') }}</td>
-                    <td><strong>{{ $batch->product_name }}</strong></td>
-                    <td class="text-right">{{ number_format($batch->input_milk_liters, 2) }} L</td>
-                    <td class="text-right">{{ number_format($batch->output_quantity, 2) }} {{ $batch->unit }}</td>
-                    <td class="text-right">{{ number_format($batch->total_value, 2) }}</td>
-                    <td class="text-right {{ $batch->profit >= 0 ? 'text-success' : 'text-danger' }}">
-                        <strong>{{ number_format($batch->profit, 2) }} BDT</strong>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+<div class="mt-5">
+    <h5 style="font-weight: 800; color: #333;">
+        <i class="fas fa-history text-warning"></i> Recent Batches
+    </h5>
+    <div class="row">
+        @foreach($previousBatches as $batch)
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="recent-batch-card">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong style="color: #ff6b35;">{{ $batch->product_name }}</strong>
+                    <small class="text-muted">{{ $batch->processing_date->format('d M') }}</small>
+                </div>
+                <div class="d-flex justify-content-between small">
+                    <span>Input: {{ number_format($batch->input_milk_liters, 1) }} L</span>
+                    <span>Output: {{ number_format($batch->output_quantity, 1) }} {{ $batch->unit }}</span>
+                </div>
+                <hr class="my-2">
+                <div class="d-flex justify-content-between">
+                    <small class="text-muted">Profit</small>
+                    <strong class="{{ $batch->profit >= 0 ? 'text-success' : 'text-danger' }}">
+                        {{ number_format($batch->profit, 2) }} BDT
+                    </strong>
+                </div>
+            </div>
+        </div>
+        @endforeach
     </div>
 </div>
 @endif
@@ -337,67 +570,122 @@
 
 @push('scripts')
 <script>
-    const MILK_PRICE = {{ $avgMilkCost }};  // 👈 average cost
+    const MILK_PRICE = {{ $avgMilkCost }};
+    const YIELD_RATES = {
+        'Curd (দই)': 20,
+        'Ghee (ঘি)': 10,
+        'Paneer (পনির)': 15,
+        'Butter (মাখন)': 20,
+        'Sweet (মিষ্টি)': 25,
+        'Other': 20,
+    };
 
-    // Product chip selection
-    document.querySelectorAll('.product-chip').forEach(chip => {
-        chip.addEventListener('click', function() {
-            document.querySelectorAll('.product-chip').forEach(c => c.classList.remove('active'));
+    // Product cards
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.querySelectorAll('.product-card').forEach(c => c.classList.remove('active'));
             this.classList.add('active');
-            document.getElementById('product_input').value = this.dataset.product;
+            const product = this.dataset.product;
+            document.getElementById('product_input').value = product;
+
+            if (YIELD_RATES[product]) {
+                document.getElementById('yield_rate').value = YIELD_RATES[product];
+                recalc();
+            }
         });
     });
 
-    // If old value — pre-select
+    // Pre-select old value
     const oldProduct = document.getElementById('product_input').value;
     if (oldProduct) {
-        document.querySelectorAll('.product-chip').forEach(c => {
+        document.querySelectorAll('.product-card').forEach(c => {
             if (c.dataset.product === oldProduct) c.classList.add('active');
         });
     }
 
-    // Input calculations
-    const inputMilk = document.getElementById('input_milk');
-    const outputQty = document.getElementById('output_qty');
-    const milkCost = document.getElementById('milk_cost');
-    const procCost = document.getElementById('proc_cost');
-    const sellPrice = document.getElementById('sell_price');
+    // Inputs
+    const inputMilk    = document.getElementById('input_milk');
+    const yieldRate    = document.getElementById('yield_rate');
+    const outputQty    = document.getElementById('output_qty');
+    const sellPrice    = document.getElementById('sell_price');
+    const laborCost    = document.getElementById('labor_cost');
+    const fuelCost     = document.getElementById('fuel_cost');
+    const packagingCost = document.getElementById('packaging_cost');
+    const otherCost    = document.getElementById('other_cost');
 
     function recalc() {
-        const milkLiters = parseFloat(inputMilk.value) || 0;
-        const proc = parseFloat(procCost.value) || 0;
-        const sellP = parseFloat(sellPrice.value) || 0;
-        const output = parseFloat(outputQty.value) || 0;
+    const milkLiters = parseFloat(inputMilk.value) || 0;
+    const yieldPct = parseFloat(yieldRate.value) || 0;
 
-        // Auto milk cost
-        if (!milkCost.dataset.manual) {
-            milkCost.value = (milkLiters * MILK_PRICE).toFixed(2);
-        }
-        const mc = parseFloat(milkCost.value) || 0;
-
-        const totalCost = mc + proc;
-        const revenue = output * sellP;
-        const profit = revenue - totalCost;
-
-        document.getElementById('mc_display').textContent = mc.toFixed(2);
-        document.getElementById('pc_display').textContent = proc.toFixed(2);
-        document.getElementById('tc_display').textContent = totalCost.toFixed(2);
-        document.getElementById('revenue_display').textContent = revenue.toFixed(2);
-        document.getElementById('profit_display').textContent = profit.toFixed(2);
-
-        const profitBox = document.getElementById('profit_box');
-        if (profit < 0) {
-            profitBox.classList.add('loss');
-        } else {
-            profitBox.classList.remove('loss');
-        }
+    // Auto output
+    if (!outputQty.dataset.manual) {
+        outputQty.value = (milkLiters * (yieldPct / 100)).toFixed(2);
     }
 
+    const output = parseFloat(outputQty.value) || 0;
+    const sellP = parseFloat(sellPrice.value) || 0;
+
+    // Auto milk cost
+    const mc = milkLiters * MILK_PRICE;
+
+    // Processing cost
+    const lc = parseFloat(laborCost.value) || 0;
+    const fc = parseFloat(fuelCost.value) || 0;
+    const pc = parseFloat(packagingCost.value) || 0;
+    const oc = parseFloat(otherCost.value) || 0;
+    const totalProcessing = lc + fc + pc + oc;
+
+    document.getElementById('total_processing_display').textContent = totalProcessing.toFixed(2);
+
+    const totalCost = mc + totalProcessing;
+    const revenue = output * sellP;
+    const profit = revenue - totalCost;
+
+    document.getElementById('mc_display').textContent = mc.toFixed(2);
+    document.getElementById('pc_display').textContent = totalProcessing.toFixed(2);
+    document.getElementById('tc_display').textContent = totalCost.toFixed(2);
+    document.getElementById('revenue_display').textContent = revenue.toFixed(2);
+    document.getElementById('profit_display').textContent = profit.toFixed(2);
+
+    // 👇 Per Unit Calculation (নতুন)
+    const costPerUnit  = output > 0 ? totalCost / output : 0;
+    const sellPerUnit  = sellP;
+    const profitPerUnit = sellPerUnit - costPerUnit;
+
+    document.getElementById('cost_per_unit_display').textContent = costPerUnit.toFixed(2);
+    document.getElementById('sell_per_unit_display').textContent = sellPerUnit.toFixed(2);
+    document.getElementById('profit_per_unit_display').textContent = profitPerUnit.toFixed(2);
+    document.getElementById('unit_output_label').textContent = output.toFixed(2);
+    document.getElementById('unit_label').textContent = document.getElementById('unit_select').value;
+
+    // Color change based on profit per unit
+    const unitProfitBox = document.getElementById('unit_profit_box');
+    if (profitPerUnit >= 0) {
+        unitProfitBox.style.background = '#f0fdf4';
+        unitProfitBox.style.borderLeftColor = '#28a745';
+        unitProfitBox.querySelector('strong').style.color = '#28a745';
+    } else {
+        unitProfitBox.style.background = '#fff5f5';
+        unitProfitBox.style.borderLeftColor = '#dc3545';
+        unitProfitBox.querySelector('strong').style.color = '#dc3545';
+    }
+
+    const profitHero = document.getElementById('profit_hero');
+    if (profit < 0) {
+        profitHero.classList.add('loss');
+    } else {
+        profitHero.classList.remove('loss');
+    }
+}
     inputMilk.addEventListener('input', recalc);
-    outputQty.addEventListener('input', recalc);
-    procCost.addEventListener('input', recalc);
+    yieldRate.addEventListener('input', recalc);
     sellPrice.addEventListener('input', recalc);
-    milkCost.addEventListener('input', function() {
+    laborCost.addEventListener('input', recalc);
+    fuelCost.addEventListener('input', recalc);
+    packagingCost.addEventListener('input', recalc);
+    otherCost.addEventListener('input', recalc);
+
+    outputQty.addEventListener('input', function() {
         this.dataset.manual = 'true';
         recalc();
     });
