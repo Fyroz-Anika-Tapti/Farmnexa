@@ -13,8 +13,16 @@
         @csrf
         <div class="card-body">
             <div class="alert alert-info">
-                <strong>Opening Birds:</strong> {{ number_format($openingBirds) }} birds available before this record.
-            </div>
+    <div class="row">
+        <div class="col-md-6">
+            <strong>Opening Birds:</strong> {{ number_format($openingBirds) }} birds
+        </div>
+        <div class="col-md-6">
+            <strong>🐦 Total Live Birds in Stock:</strong> 
+            <span class="badge badge-success" style="font-size: 14px;">{{ number_format($availableBirds ?? 0) }}</span>
+        </div>
+    </div>
+</div>
             <div class="row">
                 <div class="col-md-6 form-group">
                     <label>Activity Date <span class="text-danger">*</span></label>
