@@ -20,6 +20,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SalesInvoiceController;
 use App\Http\Controllers\AnimalFeedController;
 use App\Http\Controllers\AnimalExpenseController;
+use App\Http\Controllers\PoultryPriceController;
+use App\Http\Controllers\PoultrySaleController;
 Route::get('/', function () {
     return view('layouts.welcome');
 });
@@ -124,13 +126,32 @@ Route::get('animal-sales/{animalSale}/invoice', [AnimalSaleController::class, 'i
 Route::resource('animal-sales', AnimalSaleController::class)->except(['edit', 'update']);
 
 
-    Route::resource('cost-centres', CostCentreController::class)->except(['show']);
+    Route::resource('cost-centres', CostCentreController::class);
+
+// Expense routes
+Route::post('cost-centres/{costCentre}/expense', [CostCentreController::class, 'storeExpense'])->name('cost-centres.expense.store');
+Route::delete('cost-centre-expenses/{expense}', [CostCentreController::class, 'destroyExpense'])->name('cost-centres.expense.destroy');
+
+
     Route::resource('poultry-batches', PoultryBatchController::class)->except(['show']);
     //  Poultry Daily Activities Nested)
 Route::get('poultry-batches/{batch}/daily', [App\Http\Controllers\PoultryDailyActivityController::class, 'index'])->name('poultry-batches.daily.index');
 Route::get('poultry-batches/{batch}/daily/create', [App\Http\Controllers\PoultryDailyActivityController::class, 'create'])->name('poultry-batches.daily.create');
 Route::post('poultry-batches/{batch}/daily', [App\Http\Controllers\PoultryDailyActivityController::class, 'store'])->name('poultry-batches.daily.store');
 Route::delete('poultry-daily/{activity}', [App\Http\Controllers\PoultryDailyActivityController::class, 'destroy'])->name('poultry-batches.daily.destroy');
+
+// Poultry Prices
+Route::get('poultry-prices', [PoultryPriceController::class, 'index'])->name('poultry-prices.index');
+Route::post('poultry-prices', [PoultryPriceController::class, 'store'])->name('poultry-prices.store');
+Route::delete('poultry-prices/{poultryPrice}', [PoultryPriceController::class, 'destroy'])->name('poultry-prices.destroy');
+
+// Poultry Sales
+Route::get('poultry-sales', [PoultrySaleController::class, 'index'])->name('poultry-sales.index');
+Route::get('poultry-sales/create', [PoultrySaleController::class, 'create'])->name('poultry-sales.create');
+Route::post('poultry-sales', [PoultrySaleController::class, 'store'])->name('poultry-sales.store');
+Route::get('poultry-sales/{poultrySale}/invoice', [PoultrySaleController::class, 'invoice'])->name('poultry-sales.invoice');
+Route::get('poultry-sales/{poultrySale}', [PoultrySaleController::class, 'show'])->name('poultry-sales.show');
+Route::delete('poultry-sales/{poultrySale}', [PoultrySaleController::class, 'destroy'])->name('poultry-sales.destroy');
 
 Route::resource('milk-productions', MilkProductionController::class)->except(['show', 'edit', 'update']);
 Route::resource('milk-processings', MilkProcessingController::class)->except(['show', 'edit', 'update']);
