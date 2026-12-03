@@ -145,4 +145,61 @@ class PoultrySaleController extends Controller
         return redirect()->route('poultry-sales.index')
             ->with('success', 'Sale deleted!');
     }
+
+    public function addPayment(Request $request, PoultrySale $poultrySale)
+{
+    $data = $request->validate([
+        'payment_date'   => 'required|date',
+        'amount'         => 'required|numeric|min:0.01',
+        'payment_method' => 'required|string|max:30',
+        'reference_no'   => 'nullable|string|max:100',
+    ]);
+
+    $currentDue = $poultrySale->due_amount;
+
+    if ($data['amount'] > $currentDue) {
+        return back()->withErrors([
+            'amount' => "Amount ({$data['amount']}) cannot exceed due ({$currentDue})"
+        ]);
+    }
+
+    try {
+        DB::transaction(function () use ($data, $poultrySale) {
+            // Notes-এ payment history রাখব
+            $existingNotes = $poultrySale->notes ?? '';
+            $paymentRecord = json_encode([
+                'date'      => $data['payment_date'],
+                'amount'    => (float) $data['amount'],
+                'method'    => $data['payment_method'],
+                'reference' => $data['reference_no'] ?? null,
+                'at'        => now()->toDateTimeString(),
+            ]);
+
+            $newNotes = "[[PAY:{$paymentRecord}]]\n" . $existingNotes;
+
+            $newPaid = $poultrySale->paid_amount + $data['amount'];
+            $newDue  = $poultrySale->due_amount - $data['amount'];
+
+            if ($newDue <= 0) {
+                $newDue = 0;
+                $newStatus = 'paid';
+            } else {
+                $newStatus = 'partial';
+            }
+
+            $poultrySale->update([
+                'paid_amount' => $newPaid,
+                'due_amount'  => $newDue,
+                'status'      => $newStatus,
+                'notes'       => $newNotes,
+            ]);
+        });
+    } catch (\Exception $e) {
+        return back()->withErrors(['error' => $e->getMessage()]);
+    }
+
+    return redirect()->route('poultry-sales.show', $poultrySale)
+        ->with('success', 'Payment received: ' . number_format($data['amount'], 2) . ' BDT');
+}
+
 }

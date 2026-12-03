@@ -152,6 +152,7 @@ Route::post('poultry-sales', [PoultrySaleController::class, 'store'])->name('pou
 Route::get('poultry-sales/{poultrySale}/invoice', [PoultrySaleController::class, 'invoice'])->name('poultry-sales.invoice');
 Route::get('poultry-sales/{poultrySale}', [PoultrySaleController::class, 'show'])->name('poultry-sales.show');
 Route::delete('poultry-sales/{poultrySale}', [PoultrySaleController::class, 'destroy'])->name('poultry-sales.destroy');
+Route::post('poultry-sales/{poultrySale}/payment', [PoultrySaleController::class, 'addPayment'])->name('poultry-sales.payment');
 
 Route::resource('milk-productions', MilkProductionController::class)->except(['show', 'edit', 'update']);
 Route::resource('milk-processings', MilkProcessingController::class)->except(['show', 'edit', 'update']);

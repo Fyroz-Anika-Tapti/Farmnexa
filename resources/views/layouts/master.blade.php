@@ -169,6 +169,19 @@
             </a>
         </li>
 
+        <li class="nav-item">
+    <a href="{{ route('poultry-prices.index') }}" class="nav-link {{ request()->routeIs('poultry-prices.*') ? 'active' : '' }}">
+        <i class="far fa-circle nav-icon"></i>
+        <p>Daily Prices</p>
+    </a>
+</li>
+<li class="nav-item">
+    <a href="{{ route('poultry-sales.index') }}" class="nav-link {{ request()->routeIs('poultry-sales.*') ? 'active' : '' }}">
+        <i class="far fa-circle nav-icon"></i>
+        <p>Poultry Sales</p>
+    </a>
+</li>
+
           <!-- Inventory -->
 @can('farm.view')
 <li class="nav-item {{ request()->routeIs('inventory-*') ? 'menu-open' : '' }}">
