@@ -22,6 +22,8 @@ use App\Http\Controllers\AnimalFeedController;
 use App\Http\Controllers\AnimalExpenseController;
 use App\Http\Controllers\PoultryPriceController;
 use App\Http\Controllers\PoultrySaleController;
+use App\Http\Controllers\EggPriceController;
+use App\Http\Controllers\EggSaleController;
 Route::get('/', function () {
     return view('layouts.welcome');
 });
@@ -169,4 +171,19 @@ Route::post('purchase-orders/{purchaseOrder}/receive', [PurchaseOrderController:
 Route::resource('customers', CustomerController::class)->except(['show']);
 Route::resource('products', ProductController::class)->except(['show']);
 Route::resource('sales-invoices', SalesInvoiceController::class)->except(['edit', 'update']);
+
+// Egg Prices
+Route::get('egg-prices', [EggPriceController::class, 'index'])->name('egg-prices.index');
+Route::post('egg-prices', [EggPriceController::class, 'store'])->name('egg-prices.store');
+Route::delete('egg-prices/{eggPrice}', [EggPriceController::class, 'destroy'])->name('egg-prices.destroy');
+
+// Egg Sales
+Route::get('egg-sales', [EggSaleController::class, 'index'])->name('egg-sales.index');
+Route::get('egg-sales/create', [EggSaleController::class, 'create'])->name('egg-sales.create');
+Route::post('egg-sales', [EggSaleController::class, 'store'])->name('egg-sales.store');
+Route::get('egg-sales/{eggSale}/invoice', [EggSaleController::class, 'invoice'])->name('egg-sales.invoice');
+Route::post('egg-sales/{eggSale}/payment', [EggSaleController::class, 'addPayment'])->name('egg-sales.payment');
+Route::get('egg-sales/{eggSale}', [EggSaleController::class, 'show'])->name('egg-sales.show');
+Route::delete('egg-sales/{eggSale}', [EggSaleController::class, 'destroy'])->name('egg-sales.destroy');
+
 });

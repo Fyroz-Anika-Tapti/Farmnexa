@@ -13,9 +13,12 @@ class EggProduction extends Model
         'farm_id',
         'section_id',
         'batch_id',
+        'egg_type', 
         'production_date',
         'shift',
         'produced_eggs',
+        'tray_count',     // 👈
+        'eggs_per_tray',
         'rejected_eggs',
         'saleable_eggs',
         'total_weight_kg',

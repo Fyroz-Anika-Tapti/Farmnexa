@@ -40,13 +40,13 @@
                     <input type="text" name="batch_code" class="form-control" value="{{ old('batch_code', $poultryBatch->batch_code) }}" required>
                 </div>
                 <div class="col-md-4 form-group">
-                    <label>Bird Type <span class="text-danger">*</span></label>
-                    <select name="bird_type" class="form-control" required>
-                        @foreach(['Broiler','Layer','Sonali'] as $type)
-                            <option value="{{ $type }}" {{ old('bird_type', $poultryBatch->bird_type) == $type ? 'selected' : '' }}>{{ $type }}</option>
-                        @endforeach
-                    </select>
-                </div>
+    <label>Bird Type <span class="text-danger">*</span></label>
+    <select name="bird_type" class="form-control" required>
+        @foreach(['Broiler','Layer','Sonali','Hash','Kobutor','Quail'] as $type)
+            <option value="{{ $type }}" {{ old('bird_type', $poultryBatch->bird_type) == $type ? 'selected' : '' }}>{{ $type }}</option>
+        @endforeach
+    </select>
+</div>
                 <div class="col-md-4 form-group">
                     <label>Breed</label>
                     <input type="text" name="breed" class="form-control" value="{{ old('breed', $poultryBatch->breed) }}">

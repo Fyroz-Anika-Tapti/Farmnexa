@@ -182,6 +182,21 @@
     </a>
 </li>
 
+
+<li class="nav-item">
+    <a href="{{ route('egg-prices.index') }}" class="nav-link {{ request()->routeIs('egg-prices.*') ? 'active' : '' }}">
+        <i class="far fa-circle nav-icon"></i>
+        <p>Egg Prices</p>
+    </a>
+</li>
+<li class="nav-item">
+    <a href="{{ route('egg-sales.index') }}" class="nav-link {{ request()->routeIs('egg-sales.*') ? 'active' : '' }}">
+        <i class="far fa-circle nav-icon"></i>
+        <p>Egg Sales</p>
+    </a>
+</li>
+
+
           <!-- Inventory -->
 @can('farm.view')
 <li class="nav-item {{ request()->routeIs('inventory-*') ? 'menu-open' : '' }}">

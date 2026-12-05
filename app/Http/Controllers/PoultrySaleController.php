@@ -10,6 +10,8 @@ use App\Models\CostCentre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\InventoryItem;
+use App\Models\StockMovement;
 
 class PoultrySaleController extends Controller
 {
@@ -116,12 +118,50 @@ class PoultrySaleController extends Controller
         $data['recorded_by']  = Auth::id();
 
         try {
-            DB::transaction(function () use ($data) {
-                PoultrySale::create($data);
-            });
-        } catch (\Exception $e) {
-            return back()->withErrors(['error' => $e->getMessage()])->withInput();
+    DB::transaction(function () use ($data, &$poultrySale) {
+        // ১. Sale তৈরি
+        $poultrySale = PoultrySale::create($data);
+
+        // ২. Batch-এ birds কমা (sale_type = piece হলে)
+        if ($data['sale_type'] === 'piece') {
+            $batch = PoultryBatch::find($data['batch_id']);
+            if ($batch) {
+                $batch->decrement('opening_birds', $data['quantity']);
+            }
         }
+
+        // ৩. Live Birds Stock কমা (stock + batch দুটোই)
+        $liveBirds = \App\Models\InventoryItem::where('item_code', 'BIRD-LIVE-001')->first();
+
+        if ($liveBirds) {
+            // stock কমাও
+            $stockBefore = $liveBirds->current_stock;
+            $avgCost     = $liveBirds->average_cost ?? 0;
+            $saleQty     = $data['sale_type'] === 'piece' ? $data['quantity'] : $data['quantity'];
+
+            $liveBirds->removeStock($saleQty);
+
+            // Stock Movement
+            \App\Models\StockMovement::create([
+                'inventory_item_id' => $liveBirds->id,
+                'farm_id'           => $data['farm_id'],
+                'movement_date'     => $data['sale_date'],
+                'movement_type'     => 'out',
+                'quantity'          => $saleQty,
+                'unit_price'        => $avgCost,
+                'total_value'       => $saleQty * $avgCost,
+                'stock_before'      => $stockBefore,
+                'stock_after'       => $liveBirds->fresh()->current_stock,
+                'reference_type'    => 'poultry_sale',
+                'reference_no'      => $poultrySale->sale_number,
+                'notes'             => 'Poultry Sale: ' . $data['sale_type'] . ' sale',
+                'recorded_by'       => Auth::id(),
+            ]);
+        }
+    });
+} catch (\Exception $e) {
+    return back()->withErrors(['error' => $e->getMessage()])->withInput();
+}
 
         return redirect()->route('poultry-sales.index')
             ->with('success', 'Sale recorded! Total: ' . number_format($total, 2) . ' BDT');

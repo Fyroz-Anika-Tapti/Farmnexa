@@ -483,6 +483,9 @@
         <option value="Broiler" {{ request('bird_type') == 'Broiler' ? 'selected' : '' }}>🐔 Broiler</option>
         <option value="Layer"   {{ request('bird_type') == 'Layer' ? 'selected' : '' }}>🥚 Layer</option>
         <option value="Sonali"  {{ request('bird_type') == 'Sonali' ? 'selected' : '' }}>🐓 Sonali</option>
+        <option value="Hash"     {{ request('bird_type') == 'Hash' ? 'selected' : '' }}>🦆 Hash</option>
+        <option value="Kobutor"  {{ request('bird_type') == 'Kobutor' ? 'selected' : '' }}>🕊️ Kobutor</option>
+        <option value="Quail"    {{ request('bird_type') == 'Quail' ? 'selected' : '' }}>🐦 Quail</option>
     </select>
     
     <button type="submit" style="background: #10b981; color: white; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">

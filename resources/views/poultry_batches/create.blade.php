@@ -340,22 +340,37 @@
                     <label>Bird Type <span class="required">*</span></label>
                     <input type="hidden" name="bird_type" id="bird_type_input" value="{{ old('bird_type', 'Broiler') }}" required>
                     <div class="bird-type-grid">
-                        <div class="bird-type-card {{ old('bird_type', 'Broiler') == 'Broiler' ? 'selected' : '' }}" data-type="Broiler">
-                            <span class="icon">🐔</span>
-                            <span class="name">Broiler</span>
-                            <span class="desc">Meat production</span>
-                        </div>
-                        <div class="bird-type-card {{ old('bird_type') == 'Layer' ? 'selected' : '' }}" data-type="Layer">
-                            <span class="icon">🥚</span>
-                            <span class="name">Layer</span>
-                            <span class="desc">Egg production</span>
-                        </div>
-                        <div class="bird-type-card {{ old('bird_type') == 'Sonali' ? 'selected' : '' }}" data-type="Sonali">
-                            <span class="icon">🐓</span>
-                            <span class="name">Sonali</span>
-                            <span class="desc">Dual purpose</span>
-                        </div>
-                    </div>
+    <div class="bird-type-card {{ old('bird_type', 'Broiler') == 'Broiler' ? 'selected' : '' }}" data-type="Broiler">
+        <span class="icon">🐔</span>
+        <span class="name">Broiler</span>
+        <span class="desc">Meat production</span>
+    </div>
+    <div class="bird-type-card {{ old('bird_type') == 'Layer' ? 'selected' : '' }}" data-type="Layer">
+        <span class="icon">🥚</span>
+        <span class="name">Layer</span>
+        <span class="desc">Egg production</span>
+    </div>
+    <div class="bird-type-card {{ old('bird_type') == 'Sonali' ? 'selected' : '' }}" data-type="Sonali">
+        <span class="icon">🐓</span>
+        <span class="name">Sonali</span>
+        <span class="desc">Dual purpose</span>
+    </div>
+    <div class="bird-type-card {{ old('bird_type') == 'Hash' ? 'selected' : '' }}" data-type="Hash">
+        <span class="icon">🦆</span>
+        <span class="name">Hash</span>
+        <span class="desc">Duck farming</span>
+    </div>
+    <div class="bird-type-card {{ old('bird_type') == 'Kobutor' ? 'selected' : '' }}" data-type="Kobutor">
+        <span class="icon">🕊️</span>
+        <span class="name">Kobutor</span>
+        <span class="desc">Pigeon</span>
+    </div>
+    <div class="bird-type-card {{ old('bird_type') == 'Quail' ? 'selected' : '' }}" data-type="Quail">
+        <span class="icon">🐦</span>
+        <span class="name">Quail</span>
+        <span class="desc">Quail farming</span>
+    </div>
+</div>
                 </div>
             </div>
         </div>
@@ -635,6 +650,9 @@
             'Broiler': 'BR',
             'Layer': 'LY',
             'Sonali': 'SN',
+            'Hash': 'HS',
+            'Kobutor': 'KB',
+            'Quail': 'QL',
         };
         const prefix = prefixMap[type] || 'BR';
         const year = new Date().getFullYear();

@@ -249,8 +249,8 @@
             <h4>Invoice Info</h4>
             <p>
                 Sale Type: <strong>{{ strtoupper($poultrySale->sale_type) }}</strong><br>
-                @if($poultrySale->costCentre ?? null)
-                    Cost Centre: {{ $poultrySale->costCentre->centre_name }}
+                @if($poultrySale->batch ?? null)
+                    Batch Type: {{ $poultrySale->batch->bird_type }}
                 @endif
             </p>
         </div>
@@ -291,7 +291,7 @@
     {{-- PAYMENT HISTORY --}}
     @if(count($paymentHistory) > 0)
     <div class="payment-history">
-        <h4>💰 Payment History ({{ count($paymentHistory) }})</h4>
+       <h4>💰 Payment History</h4>
         <table>
             <thead>
                 <tr>
