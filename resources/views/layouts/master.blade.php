@@ -72,225 +72,241 @@
       </div>
 
       <!-- Sidebar Menu -->
-      <nav class="mt-2">
-        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-          
-          <li class="nav-item">
-            <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-tachometer-alt"></i>
-              <p>Dashboard</p>
-            </a>
-          </li>
+      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-          <!-- Farm Administration -->
-          <li class="nav-header">FARM ADMINISTRATION</li>
-          @can('farm.view')
-          <li class="nav-item {{ request()->routeIs('farms.*') || request()->routeIs('sections.*') ? 'menu-open' : '' }}">
-            <a href="#" class="nav-link {{ request()->routeIs('farms.*') || request()->routeIs('sections.*') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-tractor"></i>
-              <p>Farm Setup <i class="right fas fa-angle-left"></i></p>
-            </a>
-            <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="{{ route('farms.index') }}" class="nav-link {{ request()->routeIs('farms.*') ? 'active' : '' }}">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Farms</p>
-                </a>
-              </li>
-              <li class="nav-item">
-        <a href="{{ route('sections.index') }}" class="nav-link {{ request()->routeIs('sections.*') ? 'active' : '' }}">
-            <i class="far fa-circle nav-icon"></i>
-            <p>Sections</p>
-        </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ route('cost-centres.index') }}" class="nav-link {{ request()->routeIs('cost-centres.*') ? 'active' : '' }}">
-              <i class="far fa-circle nav-icon"></i>
-              <p>Cost Centres</p>
-          </a>
-      </li>
-            </ul>
-          </li>
-          @endcan
-
-          <!-- Livestock -->
-          <li class="nav-header">OPERATIONS</li>
-          @can('animal.view')
-            <li class="nav-item">
-                <a href="{{ route('animals.index') }}" class="nav-link {{ request()->routeIs('animals.*') ? 'active' : '' }}">
-                    <i class="nav-icon fas fa-cow"></i>
-                    <p>Livestock</p>
-                </a>
-            </li>
-            @endcan
-            <li class="nav-item">
-    <a href="{{ route('animal-expenses.page') }}" class="nav-link {{ request()->routeIs('animal-expenses.*') ? 'active' : '' }}">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Animal Expenses</p>
-    </a>
-</li>
-            
-            @can('animal.view')
-          <li class="nav-item">
-              <a href="{{ route('animal-sales.index') }}" class="nav-link {{ request()->routeIs('animal-sales.*') ? 'active' : '' }}">
-                  <i class="nav-icon fas fa-money-bill-wave"></i>
-                  <p>Animal Sales</p>
-              </a>
-          </li>
-          @endcan
-
-            @can('animal.view')
-            <li class="nav-item">
-                <a href="{{ route('poultry-batches.index') }}" class="nav-link {{ request()->routeIs('poultry-batches.*') ? 'active' : '' }}">
-                    <i class="nav-icon fas fa-egg"></i>
-                    <p>Poultry Batches</p>
-                </a>
-            </li>
-            @endcan
-
-            <li class="nav-item">
-              <a href="{{ route('milk-productions.index') }}" class="nav-link {{ request()->routeIs('milk-productions.*') ? 'active' : '' }}">
-                  <i class="nav-icon fas fa-glass-whiskey"></i>
-                  <p>Milk Production</p>
-              </a>
-          </li>
-
-          <li class="nav-item">
-            <a href="{{ route('milk-processings.index') }}" class="nav-link {{ request()->routeIs('milk-processings.*') ? 'active' : '' }}">
-                <i class="nav-icon fas fa-blender"></i>
-                <p>Milk Processing</p>
-            </a>
-        </li>
-
-          <li class="nav-item">
-            <a href="{{ route('egg-productions.index') }}" class="nav-link {{ request()->routeIs('egg-productions.*') ? 'active' : '' }}">
-                <i class="nav-icon fas fa-egg"></i>
-                <p>Egg Production</p>
-            </a>
-        </li>
-
-        <li class="nav-item">
-    <a href="{{ route('poultry-prices.index') }}" class="nav-link {{ request()->routeIs('poultry-prices.*') ? 'active' : '' }}">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Daily Prices</p>
-    </a>
-</li>
-<li class="nav-item">
-    <a href="{{ route('poultry-sales.index') }}" class="nav-link {{ request()->routeIs('poultry-sales.*') ? 'active' : '' }}">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Poultry Sales</p>
-    </a>
-</li>
-
-
-<li class="nav-item">
-    <a href="{{ route('egg-prices.index') }}" class="nav-link {{ request()->routeIs('egg-prices.*') ? 'active' : '' }}">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Egg Prices</p>
-    </a>
-</li>
-<li class="nav-item">
-    <a href="{{ route('egg-sales.index') }}" class="nav-link {{ request()->routeIs('egg-sales.*') ? 'active' : '' }}">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Egg Sales</p>
-    </a>
-</li>
-
-
-          <!-- Inventory -->
-@can('farm.view')
-<li class="nav-item {{ request()->routeIs('inventory-*') ? 'menu-open' : '' }}">
-    <a href="#" class="nav-link {{ request()->routeIs('inventory-*') ? 'active' : '' }}">
-        <i class="nav-icon fas fa-boxes"></i>
-        <p>
-            Inventory
-            <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
-    <ul class="nav nav-treeview">
-        <li class="nav-item">
-            <a href="{{ route('inventory-items.index') }}" class="nav-link {{ request()->routeIs('inventory-items.*') ? 'active' : '' }}">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Items</p>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Locations</p>
-            </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ route('stock-movements.index') }}" class="nav-link {{ request()->routeIs('stock-movements.*') ? 'active' : '' }}">
-              <i class="far fa-circle nav-icon"></i>
-              <p>Stock Movements</p>
-          </a>
-      </li>
-    </ul>
-</li>
-@endcan
-    <li class="nav-header">PROCUREMENT</li>
-      <li class="nav-item">
-          <a href="{{ route('suppliers.index') }}" class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-truck"></i>
-              <p>Suppliers</p>
-          </a>
-      </li>
+    {{-- ============ DASHBOARD ============ --}}
     <li class="nav-item">
-        <a href="{{ route('purchase-orders.index') }}" class="nav-link {{ request()->routeIs('purchase-orders.*') ? 'active' : '' }}">
-            <i class="nav-icon fas fa-file-invoice"></i>
-            <p>Purchase Orders</p>
+        <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-tachometer-alt"></i>
+            <p>Dashboard</p>
         </a>
     </li>
 
-    <!-- SALES -->
-@can('farm.view')
-<li class="nav-item {{ request()->routeIs('customers.*') || request()->routeIs('products.*') || request()->routeIs('sales-invoices.*') ? 'menu-open' : '' }}">
-    <a href="#" class="nav-link {{ request()->routeIs('customers.*') || request()->routeIs('products.*') || request()->routeIs('sales-invoices.*') ? 'active' : '' }}">
-        <i class="nav-icon fas fa-cash-register"></i>
-        <p>Sales <i class="right fas fa-angle-left"></i></p>
-    </a>
-    <ul class="nav nav-treeview">
-        <li class="nav-item">
-            <a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Customers</p>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Products</p>
-            </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ route('sales-invoices.index') }}" class="nav-link {{ request()->routeIs('sales-invoices.*') ? 'active' : '' }}">
-              <i class="far fa-circle nav-icon"></i>
-              <p>Sales Invoices</p>
-          </a>
-      </li>
-    </ul>
-</li>
-@endcan
-
-          <!-- ADMIN Section -->
-          @role('Owner')
-          <li class="nav-header">SYSTEM ADMIN</li>
-          <li class="nav-item">
-            <a href="#" class="nav-link">
-              <i class="nav-icon fas fa-users"></i>
-              <p>Users</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#" class="nav-link">
-              <i class="nav-icon fas fa-user-shield"></i>
-              <p>Roles & Permissions</p>
-            </a>
-          </li>
-          @endrole
+    {{-- ============ CATTLE ============ --}}
+    @can('animal.view')
+    <li class="nav-item {{ request()->routeIs('animals.*') || request()->routeIs('animal-expenses.*') || request()->routeIs('animal-sales.*') ? 'menu-open' : '' }}">
+        <a href="#" class="nav-link {{ request()->routeIs('animals.*') || request()->routeIs('animal-expenses.*') || request()->routeIs('animal-sales.*') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-cow"></i>
+            <p>Cattle <i class="right fas fa-angle-left"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="{{ route('animals.index') }}" class="nav-link {{ request()->routeIs('animals.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Animals (Livestock)</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('animal-expenses.page') }}" class="nav-link {{ request()->routeIs('animal-expenses.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Animal Expenses</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('animal-sales.index') }}" class="nav-link {{ request()->routeIs('animal-sales.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Animal Sales</p>
+                </a>
+            </li>
         </ul>
-      </nav>
+    </li>
+    @endcan
+
+    {{-- ============ POULTRY ============ --}}
+    @can('animal.view')
+    <li class="nav-item {{ request()->routeIs('poultry-*') || request()->routeIs('egg-*') ? 'menu-open' : '' }}">
+        <a href="#" class="nav-link {{ request()->routeIs('poultry-*') || request()->routeIs('egg-*') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-drumstick-bite"></i>
+            <p>Poultry <i class="right fas fa-angle-left"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="{{ route('poultry-batches.index') }}" class="nav-link {{ request()->routeIs('poultry-batches.index') || request()->routeIs('poultry-batches.create') || request()->routeIs('poultry-batches.edit') || request()->routeIs('poultry-batches.daily.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Poultry Batches</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('poultry-prices.index') }}" class="nav-link {{ request()->routeIs('poultry-prices.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Daily Prices</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('poultry-sales.index') }}" class="nav-link {{ request()->routeIs('poultry-sales.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Poultry Sales</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('egg-productions.index') }}" class="nav-link {{ request()->routeIs('egg-productions.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Egg Production</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('egg-prices.index') }}" class="nav-link {{ request()->routeIs('egg-prices.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Egg Prices</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('egg-sales.index') }}" class="nav-link {{ request()->routeIs('egg-sales.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Egg Sales</p>
+                </a>
+            </li>
+        </ul>
+    </li>
+    @endcan
+
+    {{-- ============ MILK ============ --}}
+    <li class="nav-item {{ request()->routeIs('milk-*') ? 'menu-open' : '' }}">
+        <a href="#" class="nav-link {{ request()->routeIs('milk-*') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-glass-whiskey"></i>
+            <p>Milk <i class="right fas fa-angle-left"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="{{ route('milk-productions.index') }}" class="nav-link {{ request()->routeIs('milk-productions.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Milk Production</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('milk-processings.index') }}" class="nav-link {{ request()->routeIs('milk-processings.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Milk Processing</p>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    {{-- ============ INVENTORY ============ --}}
+    @can('farm.view')
+    <li class="nav-item {{ request()->routeIs('inventory-items.*') || request()->routeIs('stock-movements.*') ? 'menu-open' : '' }}">
+        <a href="#" class="nav-link {{ request()->routeIs('inventory-items.*') || request()->routeIs('stock-movements.*') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-boxes"></i>
+            <p>Inventory <i class="right fas fa-angle-left"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="{{ route('inventory-items.index') }}" class="nav-link {{ request()->routeIs('inventory-items.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Items</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('stock-movements.index') }}" class="nav-link {{ request()->routeIs('stock-movements.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Stock Movements</p>
+                </a>
+            </li>
+        </ul>
+    </li>
+    @endcan
+
+    {{-- ============ PROCUREMENT ============ --}}
+    @can('farm.view')
+    <li class="nav-item {{ request()->routeIs('suppliers.*') || request()->routeIs('purchase-orders.*') ? 'menu-open' : '' }}">
+        <a href="#" class="nav-link {{ request()->routeIs('suppliers.*') || request()->routeIs('purchase-orders.*') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-shopping-cart"></i>
+            <p>Procurement <i class="right fas fa-angle-left"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="{{ route('suppliers.index') }}" class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Suppliers</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('purchase-orders.index') }}" class="nav-link {{ request()->routeIs('purchase-orders.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Purchase Orders</p>
+                </a>
+            </li>
+        </ul>
+    </li>
+    @endcan
+
+    {{-- ============ SALES ============ --}}
+    @can('farm.view')
+    <li class="nav-item {{ request()->routeIs('customers.*') || request()->routeIs('products.*') || request()->routeIs('sales-invoices.*') ? 'menu-open' : '' }}">
+        <a href="#" class="nav-link {{ request()->routeIs('customers.*') || request()->routeIs('products.*') || request()->routeIs('sales-invoices.*') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-cash-register"></i>
+            <p>Sales <i class="right fas fa-angle-left"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Customers</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Products</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('sales-invoices.index') }}" class="nav-link {{ request()->routeIs('sales-invoices.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Sales Invoices</p>
+                </a>
+            </li>
+        </ul>
+    </li>
+    @endcan
+
+    {{-- ============ SYSTEM ADMIN ============ --}}
+    @role('Owner')
+    <li class="nav-header">SYSTEM ADMIN</li>
+
+    <li class="nav-item {{ request()->routeIs('farms.*') || request()->routeIs('sections.*') || request()->routeIs('cost-centres.*') ? 'menu-open' : '' }}">
+        <a href="#" class="nav-link {{ request()->routeIs('farms.*') || request()->routeIs('sections.*') || request()->routeIs('cost-centres.*') ? 'active' : '' }}">
+            <i class="nav-icon fas fa-tractor"></i>
+            <p>Farm Setup <i class="right fas fa-angle-left"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="{{ route('farms.index') }}" class="nav-link {{ request()->routeIs('farms.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Farms</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('sections.index') }}" class="nav-link {{ request()->routeIs('sections.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Sections</p>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('cost-centres.index') }}" class="nav-link {{ request()->routeIs('cost-centres.*') ? 'active' : '' }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Cost Centres</p>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-users"></i>
+            <p>Users</p>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-user-shield"></i>
+            <p>Roles & Permissions</p>
+        </a>
+    </li>
+    @endrole
+
+</ul>
     </div>
   </aside>
 
