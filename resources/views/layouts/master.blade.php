@@ -304,6 +304,13 @@
             <p>Roles & Permissions</p>
         </a>
     </li>
+
+    <li class="nav-item">
+    <a href="{{ route('fixed-assets.index') }}" class="nav-link {{ request()->routeIs('fixed-assets.*') ? 'active' : '' }}">
+        <i class="nav-icon fas fa-building"></i>
+        <p>Fixed Assets</p>
+    </a>
+</li>
     @endrole
 
 </ul>

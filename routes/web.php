@@ -24,6 +24,7 @@ use App\Http\Controllers\PoultryPriceController;
 use App\Http\Controllers\PoultrySaleController;
 use App\Http\Controllers\EggPriceController;
 use App\Http\Controllers\EggSaleController;
+
 Route::get('/', function () {
     return view('layouts.welcome');
 });
@@ -185,5 +186,7 @@ Route::get('egg-sales/{eggSale}/invoice', [EggSaleController::class, 'invoice'])
 Route::post('egg-sales/{eggSale}/payment', [EggSaleController::class, 'addPayment'])->name('egg-sales.payment');
 Route::get('egg-sales/{eggSale}', [EggSaleController::class, 'show'])->name('egg-sales.show');
 Route::delete('egg-sales/{eggSale}', [EggSaleController::class, 'destroy'])->name('egg-sales.destroy');
+
+Route::resource('fixed-assets', App\Http\Controllers\FixedAssetController::class);
 
 });

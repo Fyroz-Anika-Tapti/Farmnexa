@@ -21,27 +21,26 @@ class HomeController extends Controller
 
     public function index()
     {
-        // ============ KPIs ============
-        $todayMilk = MilkProduction::where('production_date', today())->sum('saleable_liters');
-        $todayEggs = EggProduction::where('production_date', today())->sum('saleable_eggs');
+        // KPIs
+        $todayMilk   = MilkProduction::where('production_date', today())->sum('saleable_liters');
+        $todayEggs   = EggProduction::where('production_date', today())->sum('saleable_eggs');
         $activeBirds = PoultryBatch::where('status', 'active')->sum('opening_birds');
 
         $poultrySalesToday = PoultrySale::where('sale_date', today())->sum('total_amount');
         $eggSalesToday     = EggSale::where('sale_date', today())->sum('total_amount');
         $todaySales = $poultrySalesToday + $eggSalesToday;
 
-        // ============ Recent Sales ============
+        // Recent Sales
         $recentPoultrySales = PoultrySale::with('batch')->latest('sale_date')->take(5)->get();
         $recentEggSales     = EggSale::latest('sale_date')->take(5)->get();
 
-        // ============ Low Stock ============
+        // Low Stock
         $lowStockItems = InventoryItem::where('status', 'active')
             ->whereColumn('current_stock', '<=', 'reorder_level')
             ->where('reorder_level', '>', 0)
             ->take(5)
             ->get();
 
-        // ============ View ============
         return view('layouts.welcome', [
             'totalFarms'         => Farm::count(),
             'totalAnimals'       => Animal::where('status', 'active')->count(),

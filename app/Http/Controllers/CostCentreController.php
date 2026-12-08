@@ -20,7 +20,6 @@ class CostCentreController extends Controller
     {
         $query = CostCentre::with(['farm', 'section']);
 
-        // Filters
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
                 $q->where('centre_name', 'like', '%' . $request->search . '%')
@@ -39,14 +38,6 @@ class CostCentreController extends Controller
 
         $costCentres = $query->latest()->paginate(15);
 
-        // Load actual costs for each
-        $costCentres->getCollection()->transform(function ($centre) {
-            $centre->actual_cost_val = $centre->actual_cost;
-            $centre->budget_used_pct = $centre->budget_used_percent;
-            return $centre;
-        });
-
-        // Summary
         $totalBudget = CostCentre::sum('monthly_budget');
         $totalActual = CostCentreExpense::sum('amount');
         $activeCount = CostCentre::where('status', 'active')->count();
@@ -64,7 +55,6 @@ class CostCentreController extends Controller
         $farms    = Farm::where('status', 'active')->get();
         $sections = Section::where('status', 'active')->get();
 
-        // Auto-generate code
         $last = CostCentre::orderBy('id', 'desc')->first();
         $nextNum = $last ? $last->id + 1 : 1;
         $autoCode = 'CC-' . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
@@ -130,7 +120,7 @@ class CostCentreController extends Controller
         $costCentre->update($data);
 
         return redirect()->route('cost-centres.index')
-            ->with('success', 'Cost Centre updated successfully!');
+            ->with('success', 'Cost Centre updated!');
     }
 
     public function destroy(CostCentre $costCentre)
@@ -140,17 +130,14 @@ class CostCentreController extends Controller
             ->with('success', 'Cost Centre deleted!');
     }
 
-    /**
-     * Store new expense
-     */
     public function storeExpense(Request $request, CostCentre $costCentre)
     {
         $data = $request->validate([
-            'expense_date'  => 'required|date',
-            'expense_type'  => 'required|string|max:50',
-            'amount'        => 'required|numeric|min:0.01',
-            'description'   => 'nullable|string',
-            'reference_no'  => 'nullable|string|max:100',
+            'expense_date' => 'required|date',
+            'expense_type' => 'required|string|max:50',
+            'amount'       => 'required|numeric|min:0.01',
+            'description'  => 'nullable|string',
+            'reference_no' => 'nullable|string|max:100',
         ]);
 
         $data['cost_centre_id'] = $costCentre->id;
@@ -160,12 +147,9 @@ class CostCentreController extends Controller
         CostCentreExpense::create($data);
 
         return redirect()->route('cost-centres.show', $costCentre)
-            ->with('success', 'Expense added! Amount: ' . number_format($data['amount'], 2) . ' BDT');
+            ->with('success', 'Expense added: ' . number_format($data['amount'], 2) . ' BDT');
     }
 
-    /**
-     * Delete expense
-     */
     public function destroyExpense(CostCentreExpense $expense)
     {
         $costCentreId = $expense->cost_centre_id;

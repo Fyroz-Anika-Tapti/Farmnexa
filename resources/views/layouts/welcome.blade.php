@@ -140,7 +140,7 @@
 
         {{-- Welcome Card --}}
         <div class="welcome-card">
-            <h3>👋 Welcome back, {{ auth()->user()->name }}!</h3>
+            <h3>👋 Welcome back, {{ auth()->user()->name ?? 'User' }}!</h3>
             <p>Here's your farm overview for {{ now()->format('l, d M Y') }}</p>
         </div>
 
@@ -149,28 +149,28 @@
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="dash-kpi milk">
                     <div class="icon-bg">🥛</div>
-                    <h3>{{ number_format($milkToday, 1) }} L</h3>
+                    <h3>{{ number_format($milkToday ?? 0, 1) }} L</h3>
                     <p>Milk Today</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="dash-kpi egg">
                     <div class="icon-bg">🥚</div>
-                    <h3>{{ number_format($eggsToday) }}</h3>
+                    <h3>{{ number_format($eggsToday ?? 0) }}</h3>
                     <p>Eggs Today</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="dash-kpi bird">
                     <div class="icon-bg">🐔</div>
-                    <h3>{{ number_format($birdsActive) }}</h3>
+                    <h3>{{ number_format($birdsActive ?? 0) }}</h3>
                     <p>Active Birds</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="dash-kpi sale">
                     <div class="icon-bg">💰</div>
-                    <h3>৳ {{ number_format($salesToday, 0) }}</h3>
+                    <h3>৳ {{ number_format($salesToday ?? 0, 0) }}</h3>
                     <p>Sales Today</p>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                 <div class="info-box-custom">
                     <div class="icon-circle farms"><i class="fas fa-tractor"></i></div>
                     <div class="details">
-                        <div class="num">{{ $totalFarms }}</div>
+                        <div class="num">{{ $totalFarms ?? 0 }}</div>
                         <div class="lbl">Farms</div>
                     </div>
                 </div>
@@ -191,7 +191,7 @@
                 <div class="info-box-custom">
                     <div class="icon-circle animals"><i class="fas fa-cow"></i></div>
                     <div class="details">
-                        <div class="num">{{ $totalAnimals }}</div>
+                        <div class="num">{{ $totalAnimals ?? 0 }}</div>
                         <div class="lbl">Animals</div>
                     </div>
                 </div>
@@ -200,7 +200,7 @@
                 <div class="info-box-custom">
                     <div class="icon-circle batches"><i class="fas fa-drumstick-bite"></i></div>
                     <div class="details">
-                        <div class="num">{{ $totalBatches }}</div>
+                        <div class="num">{{ $totalBatches ?? 0 }}</div>
                         <div class="lbl">Active Batches</div>
                     </div>
                 </div>
@@ -209,7 +209,7 @@
                 <div class="info-box-custom">
                     <div class="icon-circle users"><i class="fas fa-users"></i></div>
                     <div class="details">
-                        <div class="num">{{ $totalUsers }}</div>
+                        <div class="num">{{ $totalUsers ?? 0 }}</div>
                         <div class="lbl">Users</div>
                     </div>
                 </div>
@@ -254,17 +254,16 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        @forelse($recentPoultrySales as $sale)
+                        @forelse(($recentPoultrySales ?? []) as $sale)
                             <div class="recent-item">
                                 <div class="info">
-                                    <div class="title">{{ $sale->sale_number }}</div>
+                                    <div class="title">{{ $sale->sale_number ?? 'N/A' }}</div>
                                     <div class="sub">
                                         {{ $sale->batch->batch_code ?? 'N/A' }} · 
-                                        {{ $sale->customer_name ?? 'Walk-in' }} · 
-                                        {{ $sale->sale_date->format('d M') }}
+                                        {{ $sale->customer_name ?? 'Walk-in' }}
                                     </div>
                                 </div>
-                                <div class="amt">{{ number_format($sale->total_amount, 0) }}৳</div>
+                                <div class="amt">{{ number_format($sale->total_amount ?? 0, 0) }}৳</div>
                             </div>
                         @empty
                             <p class="text-muted mb-0 text-center py-3">No sales yet</p>
@@ -282,11 +281,10 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        @forelse($lowStockItems as $item)
+                        @forelse(($lowStockItems ?? []) as $item)
                             <div class="low-stock-alert">
-                                <strong>{{ $item->item_name }}</strong> — 
-                                Stock: {{ number_format($item->current_stock, 1) }} {{ $item->unit }}
-                                (Reorder: {{ number_format($item->reorder_level, 1) }})
+                                <strong>{{ $item->item_name ?? 'Item' }}</strong> — 
+                                Stock: {{ number_format($item->current_stock ?? 0, 1) }} {{ $item->unit ?? '' }}
                             </div>
                         @empty
                             <p class="text-success mb-0 text-center py-3">

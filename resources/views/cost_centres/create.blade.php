@@ -18,97 +18,19 @@
     .form-header-cc::before { content: '💼'; position: absolute; font-size: 180px; opacity: 0.1; right: 20px; top: -30px; }
     .form-header-cc h2 { font-size: 24px; font-weight: 800; margin: 0; position: relative; }
     .form-header-cc .subtitle { font-size: 13px; opacity: 0.9; margin-top: 5px; position: relative; }
-
-    .form-section-cc {
-        background: white;
-        border-radius: 16px;
-        padding: 30px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-        border-left: 5px solid #6366f1;
-    }
+    .form-section-cc { background: white; border-radius: 16px; padding: 30px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-left: 5px solid #6366f1; }
     .form-section-cc.section-2 { border-left-color: #8b5cf6; }
     .form-section-cc.section-3 { border-left-color: #a855f7; }
-    .form-section-cc.section-4 { border-left-color: #c084fc; }
-
-    .section-header-cc {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 22px;
-        padding-bottom: 15px;
-        border-bottom: 2px solid #f3f4f6;
-    }
-    .section-num {
-        width: 40px; height: 40px;
-        background: linear-gradient(135deg, #6366f1, #8b5cf6);
-        color: white;
-        border-radius: 10px;
-        display: flex; align-items: center; justify-content: center;
-        font-weight: 800; font-size: 16px;
-        box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
-    }
+    .section-header-cc { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 15px; border-bottom: 2px solid #f3f4f6; }
+    .section-num { width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3); }
     .section-title-cc { font-size: 16px; font-weight: 800; color: #111827; margin: 0; }
     .section-sub-cc { font-size: 12px; color: #6b7280; margin: 2px 0 0; }
-
-    .form-group label {
-        font-size: 11px;
-        font-weight: 800;
-        color: #6b7280;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 6px;
-        display: block;
-    }
-    .form-group .form-control {
-        border: 2px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 14px;
-        font-size: 14px;
-        font-weight: 500;
-        transition: all 0.2s;
-    }
-    .form-group .form-control:focus {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-    }
-
-    .auto-badge {
-        background: linear-gradient(135deg, #ede9fe, #f3e8ff);
-        border: 2px dashed #8b5cf6;
-        border-radius: 10px;
-        padding: 10px 14px;
-        font-size: 13px;
-        color: #6d28d9;
-        font-weight: 700;
-        margin-top: 6px;
-    }
-
-    .save-bar-cc {
-        position: sticky;
-        bottom: 0;
-        background: white;
-        border-radius: 16px 16px 0 0;
-        padding: 20px 30px;
-        box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-        margin-top: 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        z-index: 10;
-    }
-    .btn-save-cc {
-        background: linear-gradient(135deg, #6366f1, #8b5cf6);
-        color: white;
-        border: none;
-        padding: 14px 40px;
-        border-radius: 12px;
-        font-weight: 800;
-        font-size: 15px;
-        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
-        transition: all 0.3s;
-        cursor: pointer;
-    }
+    .form-group label { font-size: 11px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
+    .form-group .form-control { border: 2px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .form-group .form-control:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+    .auto-badge { background: linear-gradient(135deg, #ede9fe, #f3e8ff); border: 2px dashed #8b5cf6; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #6d28d9; font-weight: 700; margin-top: 6px; }
+    .save-bar-cc { position: sticky; bottom: 0; background: white; border-radius: 16px 16px 0 0; padding: 20px 30px; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); margin-top: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+    .btn-save-cc { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; padding: 14px 40px; border-radius: 12px; font-weight: 800; font-size: 15px; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3); transition: all 0.3s; cursor: pointer; }
     .btn-save-cc:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4); }
 </style>
 @endpush
@@ -130,7 +52,7 @@
 <form action="{{ route('cost-centres.store') }}" method="POST">
     @csrf
 
-    {{-- Section 1: Basic Information --}}
+    {{-- Section 1: Basic Info --}}
     <div class="form-section-cc">
         <div class="section-header-cc">
             <div class="section-num">01</div>
@@ -172,9 +94,7 @@
                 <div class="form-group">
                     <label>Cost Centre Code <span style="color:#ef4444;">*</span></label>
                     <input type="text" name="centre_code" class="form-control" value="{{ old('centre_code', $autoCode) }}" required>
-                    <div class="auto-badge">
-                        <i class="fas fa-magic"></i> Auto: {{ $autoCode }}
-                    </div>
+                    <div class="auto-badge"><i class="fas fa-magic"></i> Auto: {{ $autoCode }}</div>
                 </div>
             </div>
             <div class="col-md-6 mb-3">
@@ -219,7 +139,7 @@
         </div>
     </div>
 
-    {{-- Section 2: Budget & Allocation --}}
+    {{-- Section 2: Budget --}}
     <div class="form-section-cc section-2">
         <div class="section-header-cc">
             <div class="section-num">02</div>
@@ -233,7 +153,7 @@
             <div class="col-md-6 mb-3">
                 <div class="form-group">
                     <label>Monthly Budget (BDT)</label>
-                    <input type="number" step="0.01" name="monthly_budget" class="form-control" value="{{ old('monthly_budget', 0) }}" min="0" placeholder="0.00">
+                    <input type="number" step="0.01" name="monthly_budget" class="form-control" value="{{ old('monthly_budget', 0) }}" min="0">
                 </div>
             </div>
             <div class="col-md-6 mb-3">
@@ -275,12 +195,8 @@
             <i class="fas fa-info-circle"></i> Fill all required fields marked with *
         </div>
         <div>
-            <a href="{{ route('cost-centres.index') }}" class="btn btn-light" style="border-radius: 10px; padding: 12px 25px; font-weight: 700;">
-                Cancel
-            </a>
-            <button type="submit" class="btn-save-cc">
-                <i class="fas fa-save"></i> Create Cost Centre
-            </button>
+            <a href="{{ route('cost-centres.index') }}" class="btn btn-light" style="border-radius: 10px; padding: 12px 25px; font-weight: 700;">Cancel</a>
+            <button type="submit" class="btn-save-cc"><i class="fas fa-save"></i> Create Cost Centre</button>
         </div>
     </div>
 </form>
