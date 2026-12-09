@@ -288,6 +288,14 @@
                     <p>Cost Centres</p>
                 </a>
             </li>
+            @role('Owner')
+<li class="nav-item">
+    <a href="{{ route('shed-leases.index') }}" class="nav-link {{ request()->routeIs('shed-leases.*') ? 'active' : '' }}">
+        <i class="nav-icon fas fa-home"></i>
+        <p>Shed Lease</p>
+    </a>
+</li>
+@endrole
         </ul>
     </li>
 

@@ -24,6 +24,10 @@ use App\Http\Controllers\PoultryPriceController;
 use App\Http\Controllers\PoultrySaleController;
 use App\Http\Controllers\EggPriceController;
 use App\Http\Controllers\EggSaleController;
+use App\Http\Controllers\ShedLeaseAgreementController;
+use App\Http\Controllers\ShedLeaseAnimalController;
+use App\Http\Controllers\ShedLeaseExpenseController;
+use App\Http\Controllers\ShedLeaseSaleController;
 
 Route::get('/', function () {
     return view('layouts.welcome');
@@ -188,5 +192,21 @@ Route::get('egg-sales/{eggSale}', [EggSaleController::class, 'show'])->name('egg
 Route::delete('egg-sales/{eggSale}', [EggSaleController::class, 'destroy'])->name('egg-sales.destroy');
 
 Route::resource('fixed-assets', App\Http\Controllers\FixedAssetController::class);
+
+// Shed Lease
+Route::resource('shed-leases', ShedLeaseAgreementController::class);
+Route::get('shed-leases/{shedLease}/report', [ShedLeaseAgreementController::class, 'report'])->name('shed-leases.report');
+
+// Shed Lease Animals
+Route::post('shed-leases/{shedLease}/animals', [ShedLeaseAnimalController::class, 'store'])->name('shed-leases.animals.store');
+Route::delete('shed-lease-animals/{animal}', [ShedLeaseAnimalController::class, 'destroy'])->name('shed-leases.animals.destroy');
+
+// Shed Lease Expenses
+Route::post('shed-lease-animals/{animal}/expenses', [ShedLeaseExpenseController::class, 'store'])->name('shed-leases.expenses.store');
+Route::delete('shed-lease-expenses/{expense}', [ShedLeaseExpenseController::class, 'destroy'])->name('shed-leases.expenses.destroy');
+
+// Shed Lease Sales
+Route::post('shed-lease-animals/{animal}/sell', [ShedLeaseSaleController::class, 'store'])->name('shed-leases.sales.store');
+Route::post('shed-lease-sales/{sale}/pay', [ShedLeaseSaleController::class, 'payOwner'])->name('shed-leases.sales.pay');
 
 });
