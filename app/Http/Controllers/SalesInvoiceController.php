@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\CustomerPayment;
+use App\Models\SalesInvoiceStatusHistory;
+use App\Services\OrderStockService;
 
 class SalesInvoiceController extends Controller
 {
@@ -22,6 +24,7 @@ class SalesInvoiceController extends Controller
     public function index()
     {
         $invoices = SalesInvoice::with(['customer', 'farm'])
+            ->where('order_status', '!=', 'Cancelled')
             ->latest('invoice_date')->paginate(15);
         return view('sales_invoices.index', compact('invoices'));
     }
@@ -134,8 +137,94 @@ class SalesInvoiceController extends Controller
 
     public function show(SalesInvoice $salesInvoice)
     {
-        $salesInvoice->load(['customer', 'farm', 'lines.product', 'createdBy']);
+        $salesInvoice->load(['customer', 'farm', 'lines.product', 'createdBy', 'payments', 'statusHistory.createdBy']);
         return view('sales_invoices.show', compact('salesInvoice'));
+    }
+
+    public function updateOrderStatus(Request $request, SalesInvoice $salesInvoice)
+    {
+        $data = $request->validate([
+            'order_status' => 'required|string|in:Order Placed,Order Confirmed,Processing,Packed,Shipped,Out for Delivery,Delivered,Cancelled',
+            'notes' => 'nullable|string',
+        ]);
+
+        DB::transaction(function () use ($salesInvoice, $data) {
+            $salesInvoice = SalesInvoice::lockForUpdate()->findOrFail($salesInvoice->id);
+            $oldStatus = $salesInvoice->order_status;
+            $stockService = app(OrderStockService::class);
+            if ($data['order_status'] === 'Cancelled' && $oldStatus !== 'Cancelled') {
+                $stockService->restoreInvoice($salesInvoice);
+                $salesInvoice->customer?->decrement('current_balance', (float) $salesInvoice->due_amount);
+            } elseif ($oldStatus === 'Cancelled' && $data['order_status'] !== 'Cancelled') {
+                $stockService->deductInvoice($salesInvoice);
+                $salesInvoice->customer?->increment('current_balance', (float) $salesInvoice->due_amount);
+            }
+            $salesInvoice->update(['order_status' => $data['order_status']]);
+            SalesInvoiceStatusHistory::create([
+                'sales_invoice_id' => $salesInvoice->id,
+                'status' => $data['order_status'],
+                'notes' => $data['notes'] ?? null,
+                'created_by' => Auth::id(),
+            ]);
+        });
+
+        return back()->with('success', 'Order status updated successfully!');
+    }
+
+    public function recordPayment(Request $request, SalesInvoice $salesInvoice)
+    {
+        $data = $request->validate([
+            'amount' => 'required|numeric|min:0.01',
+            'payment_method' => 'required|string|max:30',
+            'reference_no' => 'nullable|string|max:100',
+            'notes' => 'nullable|string',
+        ]);
+
+        DB::transaction(function () use ($salesInvoice, $data) {
+            $salesInvoice = SalesInvoice::lockForUpdate()->findOrFail($salesInvoice->id);
+            $amount = round((float) $data['amount'], 2);
+            $due = round((float) $salesInvoice->due_amount, 2);
+
+            if ($amount > $due) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'amount' => 'Payment amount cannot exceed the outstanding due.',
+                ]);
+            }
+
+            $lastPayment = CustomerPayment::lockForUpdate()->latest('id')->first();
+            $paymentNumber = 'PAY-' . date('Ymd') . '-' . str_pad(
+                ($lastPayment ? $lastPayment->id + 1 : 1),
+                4,
+                '0',
+                STR_PAD_LEFT
+            );
+
+            CustomerPayment::create([
+                'customer_id' => $salesInvoice->customer_id,
+                'sales_invoice_id' => $salesInvoice->id,
+                'payment_number' => $paymentNumber,
+                'payment_date' => now()->toDateString(),
+                'amount' => $amount,
+                'payment_method' => $data['payment_method'],
+                'reference_no' => $data['reference_no'] ?? null,
+                'notes' => $data['notes'] ?? null,
+            ]);
+
+            $paid = round((float) $salesInvoice->paid_amount + $amount, 2);
+            $remaining = round(max(0, (float) $salesInvoice->total_amount - $paid), 2);
+            $status = $remaining <= 0 ? 'paid' : ($paid > 0 ? 'partial' : 'unpaid');
+
+            $salesInvoice->update([
+                'paid_amount' => $paid,
+                'due_amount' => $remaining,
+                'status' => $status,
+            ]);
+
+            $customer = Customer::lockForUpdate()->findOrFail($salesInvoice->customer_id);
+            $customer->decrement('current_balance', $amount);
+        });
+
+        return back()->with('success', 'Payment recorded successfully!');
     }
 
     public function destroy(SalesInvoice $salesInvoice)

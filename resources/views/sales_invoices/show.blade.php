@@ -27,6 +27,16 @@
     </div>
 </div>
     <div class="card-body">
+        @if(session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+        @if($errors->any())
+            <div class="alert alert-danger">
+                @foreach($errors->all() as $error)
+                    <div>{{ $error }}</div>
+                @endforeach
+            </div>
+        @endif
         <div class="row">
             <div class="col-md-6">
                 <p><strong>Customer:</strong> {{ $salesInvoice->customer->customer_name }}</p>
@@ -44,6 +54,42 @@
             </div>
         </div>
         <hr>
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Customer Order Status</h5>
+                <form method="POST" action="{{ route('sales-invoices.order-status', $salesInvoice) }}">
+                    @csrf
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select name="order_status" class="form-control" required>
+                            @foreach(['Order Placed', 'Order Confirmed', 'Processing', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'] as $status)
+                                <option value="{{ $status }}" {{ $salesInvoice->order_status === $status ? 'selected' : '' }}>{{ $status }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Update Notes</label>
+                        <textarea name="notes" class="form-control" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Update Order Status</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <h5>Tracking Timeline</h5>
+                @if($salesInvoice->statusHistory->isEmpty())
+                    <p class="text-muted">No tracking updates yet.</p>
+                @else
+                    @foreach($salesInvoice->statusHistory as $history)
+                        <div class="mb-2">
+                            <strong>{{ $history->status }}</strong>
+                            <small class="text-muted d-block">{{ $history->created_at->format('d M, Y h:i A') }} by {{ $history->createdBy->name ?? 'System' }}</small>
+                            @if($history->notes)<div class="small">{{ $history->notes }}</div>@endif
+                        </div>
+                    @endforeach
+                @endif
+            </div>
+        </div>
+        <hr>
         <h5>Items</h5>
         <table class="table table-bordered">
             <thead>
@@ -57,8 +103,8 @@
             <tbody>
                 @foreach($salesInvoice->lines as $line)
                 <tr>
-                    <td>{{ $line->product->product_name }}</td>
-                    <td>{{ number_format($line->quantity, 2) }} {{ $line->product->unit }}</td>
+                    <td>{{ $line->product_name ?: (optional($line->product)->product_name ?: 'Unknown Product') }}</td>
+                    <td>{{ number_format($line->quantity, 2) }} {{ $line->product_unit ?: (optional($line->product)->unit ?: '-') }}</td>
                     <td>{{ number_format($line->unit_price, 2) }} BDT</td>
                     <td>{{ number_format($line->line_total, 2) }} BDT</td>
                 </tr>
@@ -79,6 +125,47 @@
         </div>
     </div>
                 <hr>
+            <h5><i class="fas fa-money-bill-wave"></i> Record Payment</h5>
+            @if($salesInvoice->due_amount > 0)
+                <form method="POST" action="{{ route('sales-invoices.payment', $salesInvoice) }}" class="mb-4">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Amount (Due: {{ number_format($salesInvoice->due_amount, 2) }} BDT)</label>
+                                <input type="number" name="amount" step="0.01" min="0.01" max="{{ $salesInvoice->due_amount }}" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Method</label>
+                                <select name="payment_method" class="form-control" required>
+                                    <option value="cash">Cash</option>
+                                    <option value="bank">Bank</option>
+                                    <option value="mobile banking">Mobile Banking</option>
+                                    <option value="card">Card</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Reference</label>
+                                <input type="text" name="reference_no" maxlength="100" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <input type="text" name="notes" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-sm">Record Payment</button>
+                </form>
+            @else
+                <p class="text-success">This invoice is fully paid.</p>
+            @endif
             <h5><i class="fas fa-money-bill-wave"></i> Payment History</h5>
             @if($salesInvoice->payments->isEmpty())
                 <p class="text-muted">No payments yet.</p>

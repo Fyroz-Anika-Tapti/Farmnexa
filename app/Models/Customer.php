@@ -11,6 +11,7 @@ class Customer extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'user_id',
         'customer_code',
         'customer_name',
         'phone',
@@ -30,5 +31,15 @@ class Customer extends Model
     public function payments()
     {
         return $this->hasMany(CustomerPayment::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function wishlistItems()
+    {
+        return $this->hasMany(WishlistItem::class);
     }
 }

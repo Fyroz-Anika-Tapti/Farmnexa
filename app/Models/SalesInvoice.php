@@ -13,7 +13,9 @@ class SalesInvoice extends Model
     protected $fillable = [
         'farm_id', 'customer_id', 'invoice_number', 'invoice_date', 'due_date',
         'subtotal', 'tax_amount', 'discount_amount', 'total_amount',
-        'paid_amount', 'due_amount', 'status', 'notes', 'created_by',
+        'paid_amount', 'due_amount', 'status', 'order_status', 'shipping_amount',
+        'payment_method', 'shipping_address', 'customer_phone',
+        'notes', 'created_by',
     ];
 
     protected $casts = [
@@ -44,4 +46,9 @@ class SalesInvoice extends Model
    {
     return $this->hasMany(CustomerPayment::class);
    }
+
+    public function statusHistory()
+    {
+        return $this->hasMany(SalesInvoiceStatusHistory::class)->orderBy('created_at');
+    }
 }

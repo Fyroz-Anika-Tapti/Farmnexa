@@ -65,6 +65,28 @@
                     <label>Description</label>
                     <textarea name="description" class="form-control" rows="2">{{ old('description') }}</textarea>
                 </div>
+                <div class="col-md-6 form-group">
+                    <label>Homepage Image URL</label>
+                    <input type="url" name="image_url" class="form-control" value="{{ old('image_url') }}" placeholder="https://.../product.jpg">
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>Homepage Badge</label>
+                    <input type="text" name="home_badge" class="form-control" value="{{ old('home_badge') }}" placeholder="New, Featured, Sale">
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>Homepage Tab</label>
+                    <select name="home_type" class="form-control">
+                        @foreach(['All Products','New Arrivals','Featured','Top Selling'] as $type)
+                            <option value="{{ $type }}" {{ old('home_type', 'All Products') == $type ? 'selected' : '' }}>{{ $type }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-12 form-group">
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" name="is_featured" value="1" class="custom-control-input" id="is_featured" {{ old('is_featured') ? 'checked' : '' }}>
+                        <label class="custom-control-label" for="is_featured">Show as a featured homepage slide</label>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="card-footer">

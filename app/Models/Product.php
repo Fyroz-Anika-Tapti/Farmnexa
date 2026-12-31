@@ -21,6 +21,10 @@ class Product extends Model
         'reorder_level',
         'description',
         'status',
+        'image_url',
+        'home_badge',
+        'home_type',
+        'is_featured',
     ];
 
     public function salesInvoiceLines()

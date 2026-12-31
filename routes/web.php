@@ -176,6 +176,8 @@ Route::post('purchase-orders/{purchaseOrder}/receive', [PurchaseOrderController:
 Route::resource('customers', CustomerController::class)->except(['show']);
 Route::resource('products', ProductController::class)->except(['show']);
 Route::resource('sales-invoices', SalesInvoiceController::class)->except(['edit', 'update']);
+Route::post('sales-invoices/{salesInvoice}/order-status', [SalesInvoiceController::class, 'updateOrderStatus'])->name('sales-invoices.order-status');
+Route::post('sales-invoices/{salesInvoice}/payment', [SalesInvoiceController::class, 'recordPayment'])->name('sales-invoices.payment');
 
 // Egg Prices
 Route::get('egg-prices', [EggPriceController::class, 'index'])->name('egg-prices.index');

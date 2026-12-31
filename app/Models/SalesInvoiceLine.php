@@ -12,6 +12,7 @@ class SalesInvoiceLine extends Model
     protected $fillable = [
         'sales_invoice_id', 'product_id', 'quantity',
         'unit_price', 'line_total', 'cost_price', 'notes',
+        'product_name', 'product_image', 'product_unit', 'product_type',
     ];
 
     public function salesInvoice()
