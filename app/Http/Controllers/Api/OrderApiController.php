@@ -427,8 +427,9 @@ class OrderApiController extends Controller
             'created_at' => $item->created_at?->toIso8601String(),
         ]);
 
-        $currentIndex = array_search($invoice->order_status, $trackingSteps, true);
-        $cancelled = $invoice->order_status === 'Cancelled';
+        $frontendStatus = $invoice->statusHistory->last()?->status ?: $invoice->order_status;
+        $currentIndex = array_search($frontendStatus, $trackingSteps, true);
+        $cancelled = $frontendStatus === 'Cancelled';
 
         $timeline = $cancelled
             ? [['status' => 'Cancelled', 'completed' => true, 'current' => true, 'date' => $history->last()['created_at'] ?? null]]
@@ -446,7 +447,7 @@ class OrderApiController extends Controller
             'id' => $invoice->id,
             'order_number' => $invoice->invoice_number,
             'order_date' => $invoice->invoice_date?->toIso8601String(),
-            'status' => $invoice->order_status,
+            'status' => $frontendStatus,
             'payment_method' => $invoice->payment_method,
             'subtotal' => (float) $invoice->subtotal,
             'shipping_amount' => (float) $invoice->shipping_amount,

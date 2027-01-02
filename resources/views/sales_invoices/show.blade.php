@@ -6,12 +6,26 @@
 
 @section('content')
 <style>
+    .print-only { display: none; }
     @media print {
         .main-header, .main-sidebar, .main-footer, .content-header, .card-tools, .card-header { display: none !important; }
         .content-wrapper { margin: 0 !important; padding: 0 !important; }
         .card { border: none !important; box-shadow: none !important; }
         body { background: white !important; }
         .container-fluid { padding: 0 !important; }
+        .no-print, .admin-only { display: none !important; }
+        .print-only { display: block !important; }
+        .invoice-print-header { border-bottom: 3px solid #81c408; margin-bottom: 20px; padding-bottom: 12px; }
+        .invoice-print-brand { color: #81c408; font-size: 28px; font-weight: bold; }
+        .invoice-print-title { font-size: 18px; font-weight: bold; margin-top: 8px; }
+        .invoice-print-details { margin-top: 15px; }
+        .invoice-print-details td { border: 0 !important; padding: 3px 8px !important; }
+        .invoice-print-summary { width: 55%; margin-left: auto; }
+        .invoice-print-summary td { padding: 5px 8px !important; }
+        .invoice-print-payment { border-top: 1px solid #ddd; margin-top: 18px; padding-top: 12px; }
+        .invoice-print-footer { border-top: 1px solid #ddd; margin-top: 25px; padding-top: 10px; text-align: center; color: #666; }
+        table { page-break-inside: auto; }
+        tr { page-break-inside: avoid; page-break-after: auto; }
     }
 </style>
 <div class="card">
@@ -27,6 +41,27 @@
     </div>
 </div>
     <div class="card-body">
+    <div class="print-only invoice-print-header">
+        <div class="invoice-print-brand">Safe Protein</div>
+        <div class="invoice-print-title">CUSTOMER INVOICE</div>
+        <table class="invoice-print-details">
+            <tr>
+                <td><strong>Invoice No:</strong> {{ $salesInvoice->invoice_number }}</td>
+                <td><strong>Invoice Date:</strong> {{ $salesInvoice->invoice_date->format('d M, Y') }}</td>
+            </tr>
+            <tr>
+                <td><strong>Customer:</strong> {{ $salesInvoice->customer->customer_name }}</td>
+                <td><strong>Customer Type:</strong> {{ ucfirst($salesInvoice->customer->customer_type ?: 'retail') }}</td>
+            </tr>
+            <tr>
+                <td><strong>Phone:</strong> {{ $salesInvoice->customer_phone ?: ($salesInvoice->customer->phone ?: '-') }}</td>
+                <td><strong>Email:</strong> {{ $salesInvoice->customer->email ?: '-' }}</td>
+            </tr>
+            <tr>
+                <td colspan="2"><strong>Delivery Address:</strong> {{ $salesInvoice->shipping_address ?: ($salesInvoice->customer->address ?: '-') }}</td>
+            </tr>
+        </table>
+    </div>
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
@@ -37,9 +72,10 @@
                 @endforeach
             </div>
         @endif
-        <div class="row">
+        <div class="row no-print">
             <div class="col-md-6">
                 <p><strong>Customer:</strong> {{ $salesInvoice->customer->customer_name }}</p>
+                <p><strong>Customer Type:</strong> {{ ucfirst($salesInvoice->customer->customer_type ?: 'retail') }}</p>
                 <p><strong>Farm:</strong> {{ $salesInvoice->farm->farm_name }}</p>
                 <p><strong>Invoice Date:</strong> {{ $salesInvoice->invoice_date->format('d M, Y') }}</p>
             </div>
@@ -53,8 +89,8 @@
                 <p><strong>Created By:</strong> {{ $salesInvoice->createdBy->name ?? '-' }}</p>
             </div>
         </div>
-        <hr>
-        <div class="row">
+        <hr class="no-print">
+        <div class="row admin-only">
             <div class="col-md-6">
                 <h5>Customer Order Status</h5>
                 <form method="POST" action="{{ route('sales-invoices.order-status', $salesInvoice) }}">
@@ -89,7 +125,7 @@
                 @endif
             </div>
         </div>
-        <hr>
+        <hr class="no-print">
         <h5>Items</h5>
         <table class="table table-bordered">
             <thead>
@@ -116,6 +152,7 @@
                 <table class="table">
                     <tr><td>Subtotal:</td><td>{{ number_format($salesInvoice->subtotal, 2) }} BDT</td></tr>
                     <tr><td>Tax:</td><td>{{ number_format($salesInvoice->tax_amount, 2) }} BDT</td></tr>
+                    <tr><td>Delivery Charge:</td><td>{{ number_format($salesInvoice->shipping_amount, 2) }} BDT</td></tr>
                     <tr><td>Discount:</td><td>{{ number_format($salesInvoice->discount_amount, 2) }} BDT</td></tr>
                     <tr><td><strong>Total:</strong></td><td><strong>{{ number_format($salesInvoice->total_amount, 2) }} BDT</strong></td></tr>
                     <tr><td>Paid:</td><td class="text-success">{{ number_format($salesInvoice->paid_amount, 2) }} BDT</td></tr>
@@ -123,8 +160,28 @@
                 </table>
             </div>
         </div>
+        <div class="print-only invoice-print-payment">
+            <p><strong>Payment Method:</strong> {{ $salesInvoice->payment_method ?: '-' }}</p>
+            <p><strong>Payment Status:</strong>
+                @if($salesInvoice->payment_method === 'Cash on Delivery' && $salesInvoice->status === 'unpaid')
+                    Pending until collected
+                @elseif($salesInvoice->status === 'paid')
+                    Paid
+                @elseif($salesInvoice->status === 'partial')
+                    Partially Paid
+                @else
+                    Unpaid
+                @endif
+            </p>
+            <p><strong>Paid Amount:</strong> {{ number_format($salesInvoice->paid_amount, 2) }} BDT</p>
+            <p><strong>Due Amount:</strong> {{ number_format($salesInvoice->due_amount, 2) }} BDT</p>
+        </div>
+        <div class="print-only invoice-print-footer">
+            Thank you for shopping with Safe Protein.
+        </div>
     </div>
-                <hr>
+                <hr class="admin-only">
+            <div class="admin-only">
             <h5><i class="fas fa-money-bill-wave"></i> Record Payment</h5>
             @if($salesInvoice->due_amount > 0)
                 <form method="POST" action="{{ route('sales-invoices.payment', $salesInvoice) }}" class="mb-4">
@@ -193,5 +250,6 @@
                     </tbody>
                 </table>
             @endif
+            </div>
 </div>
 @endsection
